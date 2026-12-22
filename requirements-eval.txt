@@ -1,0 +1,38 @@
+# Clean-room evaluation dependencies (union of kern, erp-control-seam, narvi-plataforma)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+openpyxl>=3.1
+PyYAML>=6.0
+pydantic>=2.7
+cryptography>=42.0
+reportlab>=4.0
+
+# Testing & property-based verification
+pytest>=8.0
+pytest-asyncio>=0.23
+hypothesis>=6.100
+
+# Web UI, Cockpit, MCP & HTTP transport
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.28
+python-multipart>=0.0.9
+sentry-sdk>=2.0
+mcp>=1.0,<2
+websockets>=13
+
+# Domain / forecasting / state / structured extraction extras exercised by unit tests
+rapidfuzz>=3.0
+python-stdnum>=1.19
+pyarrow>=15
+statsforecast>=2.0,<3
+APScheduler[sqlalchemy]>=3.11.3,<4
+extruct==0.18.0
+lxml>=5.0
+price-parser>=0.5.1
+chompjs>=1.2
+statsmodels>=0.14
+pypdf>=6.21.4
+# Optional [rag] (fastembed) and pandera extras degrade gracefully per kern/pyproject.toml and are excluded from production/eval installs.

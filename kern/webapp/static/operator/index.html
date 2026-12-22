@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio del Operador · Kern</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06080d; --bg-2:#080b12; --panel:#0e131d; --panel-2:#0b0f18;
+    --line:#1b2330; --line-2:#28323f; --line-soft:rgba(94,234,212,.10);
+    --txt:#eef3f9; --txt-2:#c0ccda; --muted:#8a98a8; --faint:#5a6675;
+    --accent:#5eead4; --accent-2:#34d3bd; --accent-deep:#0fb39b;
+    --accent-soft:rgba(94,234,212,.12); --accent-bd:rgba(94,234,212,.40);
+    --glow:rgba(94,234,212,.22);
+    --accent-warm:#ffb545; --accent-warm-2:#ff8a5c; --accent-warm-deep:#b5601f;
+    --ok:#3fb950; --warn:#e3b341; --bad:#f0564a; --info:#6ea8fe;
+    --disp:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+    --sans:'Inter',ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --r:16px; --r-lg:22px;
+    --shadow:0 24px 60px -28px rgba(0,0,0,.85),0 4px 14px -6px rgba(0,0,0,.6);
+    --shadow-glow:0 0 0 1px var(--accent-bd),0 22px 60px -26px var(--glow);
+    --sidebar-w:300px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--txt); font-family:var(--sans); font-size:15.5px; line-height:1.68;
+    background:var(--bg);
+    background-image:
+      radial-gradient(1100px 680px at 78% -12%, rgba(94,234,212,.10), transparent 58%),
+      radial-gradient(900px 560px at 8% 4%, rgba(52,211,189,.07), transparent 55%),
+      radial-gradient(700px 700px at 100% 100%, rgba(110,168,254,.05), transparent 60%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  ::selection{background:var(--accent-soft); color:#fff}
+
+  .layout{display:grid; grid-template-columns:var(--sidebar-w) minmax(0,1fr); min-height:100vh}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    background:linear-gradient(180deg, rgba(14,19,29,.92), rgba(8,11,18,.92));
+    backdrop-filter:blur(10px);
+    border-right:1px solid var(--line); padding:24px 16px 30px;
+  }
+  .brand{display:flex; align-items:center; gap:11px; padding:4px 10px 2px; cursor:pointer}
+  .brand .mark{
+    width:34px;height:34px;display:grid;place-items:center;border-radius:10px;font-size:18px;
+    background:linear-gradient(140deg, var(--accent), var(--accent-deep));
+    box-shadow:0 6px 18px -6px var(--glow); color:#04221d;
+  }
+  .brand h1{font-family:var(--disp); font-size:15.5px; margin:0; font-weight:700; letter-spacing:.2px}
+  .brand .sub{display:block; font-size:10.5px; color:var(--accent); font-weight:600; letter-spacing:1.4px; text-transform:uppercase}
+  .nav{margin-top:24px; display:flex; flex-direction:column; gap:2px}
+  .nav .lbl{font-size:10.5px; letter-spacing:1.3px; text-transform:uppercase; color:var(--faint); padding:6px 12px 8px; font-weight:600}
+  .nav a{
+    display:flex; gap:12px; align-items:center; padding:9px 12px; border-radius:11px;
+    color:var(--txt-2); font-size:14px; font-weight:500; border:1px solid transparent; transition:.15s;
+  }
+  .nav a:hover{background:var(--panel); color:var(--txt)}
+  .nav a.active{
+    background:linear-gradient(100deg, var(--accent-soft), transparent);
+    border-color:var(--accent-bd); color:var(--txt); font-weight:600;
+  }
+  .nav a .n{font-family:var(--mono); font-size:11px; color:var(--faint); min-width:20px; font-weight:600}
+  .nav a.active .n{color:var(--accent)}
+  .side-foot{margin-top:24px; padding:16px 12px 0; border-top:1px solid var(--line); font-size:12px; color:var(--faint); line-height:1.6}
+  .side-foot a{color:var(--muted)} .side-foot a:hover{color:var(--accent)}
+
+  /* ---------- Topbar ---------- */
+  main{min-width:0}
+  .topbar{
+    position:sticky; top:0; z-index:6; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px 32px; background:rgba(6,8,13,.72); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
+  }
+  .crumbs{font-size:12.5px; color:var(--muted)} .crumbs b{color:var(--txt-2); font-weight:600}
+  .gh{font-size:12.5px; color:var(--muted); display:inline-flex; gap:6px; align-items:center} .gh:hover{color:var(--accent)}
+  .menu-btn{display:none; background:var(--panel); border:1px solid var(--line-2); color:var(--txt); border-radius:10px; padding:7px 12px; cursor:pointer}
+
+  article{max-width:900px; margin:0 auto; padding:0 30px 100px}
+  .fade{animation:fade .28s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+  /* ---------- HERO (cover) ---------- */
+  .hero{position:relative; padding:62px 0 30px; text-align:left}
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:600;
+    letter-spacing:1.5px; text-transform:uppercase; color:var(--accent);
+    background:var(--accent-soft); border:1px solid var(--accent-bd); padding:6px 13px; border-radius:999px;
+  }
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .hero h1{
+    font-family:var(--disp); font-weight:700; font-size:clamp(34px,5.4vw,58px); line-height:1.04;
+    letter-spacing:-1.4px; margin:22px 0 0;
+    background:linear-gradient(180deg,#ffffff 30%, #b8f5ea 130%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero .lede{font-size:clamp(16px,2vw,19.5px); color:var(--txt-2); max-width:620px; margin:20px 0 0; line-height:1.6}
+  .hero .lede b{color:var(--accent); font-weight:600}
+  .cta{display:flex; gap:13px; flex-wrap:wrap; margin-top:30px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; font-weight:600; font-size:14.5px; padding:12px 22px;
+    border-radius:14px; border:1px solid transparent; cursor:pointer;
+    transition:transform 80ms ease-out, box-shadow 80ms ease-out, filter 120ms ease-out;
+  }
+  .btn-primary{
+    color:#2a1200; background:linear-gradient(135deg, var(--accent-warm), var(--accent-warm-2));
+    box-shadow:0 6px 0 var(--accent-warm-deep);
+  }
+  .btn-primary:hover{filter:saturate(1.08)}
+  .btn-primary:active{transform:translateY(6px); box-shadow:0 0 0 var(--accent-warm-deep)}
+  .btn-primary:focus-visible{outline:2px solid var(--accent-warm); outline-offset:2px}
+  .btn-ghost{color:var(--txt-2); border-color:var(--line-2); background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--accent-bd); color:var(--txt)}
+  .btn-ghost:active{transform:translateY(2px)}
+
+  /* outcome mini-cards */
+  .outcomes{margin-top:42px; padding-top:26px; border-top:1px solid var(--line)}
+  .outcomes .h{font-size:12.5px; color:var(--muted); margin-bottom:13px}
+  .outcomes .h b{color:var(--accent); font-weight:600}
+
+  /* outcome mini-cards: name + operational "se usa cuando" one-liner */
+  .outcome-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px}
+  .ocard{padding:13px 14px; border:1px solid var(--line); border-radius:12px; background:var(--panel-2)}
+  .ocard .tag{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:.3px}
+  .ocard .tag i{width:7px;height:7px;border-radius:50%;flex:none}
+  .ocard.x .tag i{background:var(--ok)} .ocard.o .tag i{background:var(--accent)}
+  .ocard.h .tag i{background:var(--warn)} .ocard.e .tag i{background:var(--bad)}
+  .ocard .when{margin-top:6px; font-size:12px; color:var(--muted); line-height:1.5}
+
+  /* onboarding-path strip (real week table from doc 06) */
+  .path{margin-top:52px}
+  .path-row{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+  .pcard{padding:16px 15px; border:1px solid var(--line); border-radius:13px; background:linear-gradient(180deg,var(--panel),var(--panel-2)); box-shadow:var(--shadow)}
+  .pcard .wk{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--accent); letter-spacing:.4px; text-transform:uppercase}
+  .pcard .rs{margin-top:8px; font-size:13px; color:var(--txt-2); line-height:1.5}
+
+  /* ---------- Cards grid ---------- */
+  .grid-h{font-family:var(--disp); font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin:52px 0 18px; font-weight:600}
+  .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .card{
+    position:relative; display:flex; flex-direction:column; gap:9px; padding:22px 22px 20px; cursor:pointer;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid var(--line);
+    border-radius:var(--r); box-shadow:var(--shadow); transition:.2s; overflow:hidden;
+  }
+  .card::before{content:""; position:absolute; inset:0; border-radius:var(--r); padding:1px; opacity:0; transition:.2s;
+    background:linear-gradient(130deg, var(--accent-bd), transparent 60%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;}
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow), 0 0 40px -16px var(--glow); border-color:transparent}
+  .card:hover::before{opacity:1}
+  .card .num{font-family:var(--disp); font-size:30px; font-weight:700; color:var(--line-2); line-height:1; transition:.2s; letter-spacing:-1px}
+  .card:hover .num{color:var(--accent)}
+  .card h3{font-family:var(--disp); font-size:17px; font-weight:600; margin:2px 0 0; color:var(--txt); letter-spacing:-.2px}
+  .card p{font-size:13.4px; color:var(--muted); margin:0; line-height:1.55}
+  .card .go{margin-top:6px; font-size:12.5px; font-weight:600; color:var(--accent); display:inline-flex; gap:6px; align-items:center; opacity:.0; transform:translateX(-4px); transition:.2s}
+  .card:hover .go{opacity:1; transform:none}
+
+  /* ---------- Doc (markdown) view ---------- */
+  .doc{padding-top:30px}
+  .doc h1{font-family:var(--disp); font-size:32px; line-height:1.12; font-weight:700; letter-spacing:-.8px; margin:.1em 0 .55em;
+    background:linear-gradient(180deg,#fff 40%, #bdf5ea 140%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  .doc h2{font-family:var(--disp); font-size:22px; font-weight:600; margin:1.8em 0 .6em; padding-bottom:.35em; border-bottom:1px solid var(--line); letter-spacing:-.3px}
+  .doc h3{font-family:var(--disp); font-size:17px; font-weight:600; margin:1.5em 0 .5em; color:var(--txt)}
+  .doc h4{font-size:13px; font-weight:700; margin:1.3em 0 .4em; color:var(--accent); text-transform:uppercase; letter-spacing:.6px}
+  .doc h1:first-child,.doc h2:first-child{margin-top:0}
+  .doc p{margin:.75em 0; color:var(--txt-2)}
+  .doc strong{color:var(--txt); font-weight:700}
+  .doc ul,.doc ol{margin:.6em 0; padding-left:1.35em; color:var(--txt-2)}
+  .doc li{margin:.35em 0} .doc li::marker{color:var(--accent)}
+  .doc hr{border:none; border-top:1px solid var(--line); margin:2.2em 0}
+  .doc code{font-family:var(--mono); font-size:.86em; background:var(--panel); border:1px solid var(--line); padding:.12em .44em; border-radius:6px; color:var(--accent)}
+  .doc pre{background:linear-gradient(180deg,var(--panel),var(--panel-2)); border:1px solid var(--line); border-radius:14px; padding:16px 18px; overflow:auto; margin:1.1em 0; box-shadow:var(--shadow)}
+  .doc pre code{background:none; border:none; padding:0; color:var(--txt-2); font-size:13px; line-height:1.65}
+  .doc blockquote{margin:1.2em 0; padding:.5em 1.2em; border-left:3px solid var(--accent); background:linear-gradient(100deg,var(--accent-soft),transparent); border-radius:0 12px 12px 0; color:var(--txt-2)}
+  .doc blockquote p{margin:.4em 0}
+  .doc a{border-bottom:1px solid transparent} .doc a:hover{border-bottom-color:var(--accent-bd)}
+  .doc .tw{overflow-x:auto; margin:1.3em 0; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+  .doc table{border-collapse:collapse; width:100%; font-size:13.4px}
+  .doc thead th{background:linear-gradient(180deg,#0f1722,#0c121b); color:var(--txt); font-weight:600; text-align:left; padding:11px 15px; border-bottom:1px solid var(--line-2); white-space:nowrap; font-family:var(--disp)}
+  .doc tbody td{padding:10px 15px; border-bottom:1px solid var(--line); color:var(--txt-2); vertical-align:top}
+  .doc tbody tr:last-child td{border-bottom:none}
+  .doc tbody tr:hover td{background:rgba(94,234,212,.035)}
+
+  .doc-foot{display:flex; justify-content:space-between; gap:14px; margin-top:48px; padding-top:24px; border-top:1px solid var(--line)}
+  .doc-foot a{display:flex; flex-direction:column; gap:3px; padding:14px 18px; border:1px solid var(--line); border-radius:12px; background:var(--panel-2); min-width:0; transition:.18s; flex:1}
+  .doc-foot a:hover{border-color:var(--accent-bd); transform:translateY(-2px)}
+  .doc-foot .dir{font-size:11px; color:var(--faint); text-transform:uppercase; letter-spacing:1px}
+  .doc-foot .tt{color:var(--txt); font-weight:600; font-family:var(--disp)}
+  .doc-foot .next{text-align:right; align-items:flex-end}
+
+  .loading{color:var(--muted); padding:50px 0}
+  .err{color:var(--bad); background:var(--panel); border:1px solid var(--line-2); border-radius:12px; padding:18px}
+
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr}
+    .sidebar{position:fixed; z-index:30; width:84%; max-width:320px; transform:translateX(-100%); transition:transform .22s ease; box-shadow:var(--shadow)}
+    body.nav-open .sidebar{transform:none}
+    .menu-btn{display:inline-flex}
+    .scrim{display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:25}
+    body.nav-open .scrim{display:block}
+    .cards{grid-template-columns:1fr}
+    .outcome-grid{grid-template-columns:1fr 1fr}
+    .path-row{grid-template-columns:1fr 1fr}
+    article{padding:0 20px 80px}
+  }
+  @media (max-width:520px){
+    .outcome-grid{grid-template-columns:1fr}
+    .path-row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" onclick="location.hash='#inicio'">
+      <span class="mark">🔗</span>
+      <div><h1>Kern</h1><span class="sub">Operador</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      El paquete de incorporación para la persona que opera Kern.<br><br>
+      <a href="/">← Dashboard</a> · <a href="/console">Consola</a> · <a href="/tower">Tower</a> · <a href="/pricing">Pricing</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+      <div class="crumbs">Portafolio del Operador · <b id="crumb">Inicio</b></div>
+      <a class="gh" id="ghLink" href="https://github.com/esstipi-debug/kern/tree/main/documentation/operator" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <article><div id="content"><div class="loading">Cargando…</div></div></article>
+    <div class="scrim" id="scrim"></div>
+  </main>
+</div>
+
+<script src="/static/operator/vendor/marked.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // The 7 chapters. `file` is fetched from /operator-docs/ (single source of truth).
+  // `desc` quotes concrete content from the doc itself (a KPI, a runbook name, a
+  // real deliverable) instead of a generic one-liner — grounded, not marketing.
+  var DOCS = [
+    { id:"rol",          file:"01_role_charter.md",        n:"01", label:"Carta del Rol",
+      desc:"6 KPIs propios del operador — p.ej. tiempo de cierre de desenlace, tasa de aprobación informada — y cómo se ve el éxito." },
+    { id:"division",     file:"02_division_of_labor.md",   n:"02", label:"División del Trabajo",
+      desc:"La tabla maestra Kern-vs-tú, línea por línea, anclada en el código real (guided.py, writeback.py, escalation.py)." },
+    { id:"metodologias", file:"03_methodologies.md",       n:"03", label:"Metodologías",
+      desc:"6 métodos a dominar: modos/persona, cadencia S&OP mensual, lectura de Fuentes L3, ciclo de venta, decisión y aprobación de writeback." },
+    { id:"runbooks",     file:"04_runbooks.md",            n:"04", label:"Runbooks",
+      desc:"17 playbooks nombrados — RB-3 Atender un HANDOFF, RB-5 Aprobar un writeback, RB-16 auditar el registro de SOPs, RB-17 redactar un SOP — y más." },
+    { id:"catalogo",     file:"05_deliverable_catalog.md", n:"05", label:"Catálogo de Entregables",
+      desc:"Entregables reales por modo — política de inventario, ABC-XYZ, cost-to-serve, S&OP — con tu valor agregado en cada uno." },
+    { id:"competencias", file:"06_competency_map.md",      n:"06", label:"Mapa de Competencias",
+      desc:"Ruta de 4 semanas: semana 1 apruebas tu primer writeback, semana 4 facilitas un ciclo S&OP completo." },
+    { id:"venta",        file:"07_setup_venta.md",         n:"07", label:"Setup de Venta",
+      desc:"Stripe Payment Link por paquete, CALENDLY_URL y el bloque \"Quién firma\" — los pasos exactos para que /paquetes cobre de verdad." }
+  ];
+  var DOCS_BASE = "/operator-docs/";
+  var byFile={}, byId={}, idx={};
+  DOCS.forEach(function(d,i){ byFile[d.file]=d; byId[d.id]=d; idx[d.id]=i; });
+
+  var cache={};
+  var elContent=document.getElementById("content");
+  var elNav=document.getElementById("nav");
+  var elCrumb=document.getElementById("crumb");
+  var elGh=document.getElementById("ghLink");
+
+  function slug(t){ return t.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu,"").replace(/\s/g,"-"); }
+  marked.setOptions({ gfm:true, breaks:false });
+
+  // ---- sidebar ----
+  var home=document.createElement("a"); home.href="#inicio"; home.dataset.id="inicio";
+  home.innerHTML='<span class="n">◆</span><span>Inicio</span>'; elNav.appendChild(home);
+  var lbl=document.createElement("div"); lbl.className="lbl"; lbl.textContent="Secciones"; elNav.appendChild(lbl);
+  DOCS.forEach(function(d){
+    var a=document.createElement("a"); a.href="#"+d.id; a.dataset.id=d.id;
+    a.innerHTML='<span class="n">'+d.n+'</span><span>'+d.label+'</span>'; elNav.appendChild(a);
+  });
+
+  function setActive(id){
+    Array.prototype.forEach.call(elNav.querySelectorAll("a"),function(a){ a.classList.toggle("active", a.dataset.id===id); });
+    var d=byId[id];
+    elCrumb.textContent = id==="inicio" ? "Inicio" : (d?d.label:"…");
+    elGh.href = d ? "https://github.com/esstipi-debug/kern/blob/main/documentation/operator/"+d.file
+                  : "https://github.com/esstipi-debug/kern/tree/main/documentation/operator";
+  }
+
+  // ---- home (cover) ----
+  function renderHome(){
+    setActive("inicio");
+    var cards = DOCS.map(function(d){
+      return '<div class="card" onclick="location.hash=\'#'+d.id+'\'">'+
+        '<div class="num">'+d.n+'</div>'+
+        '<h3>'+d.label+'</h3><p>'+d.desc+'</p>'+
+        '<span class="go">Leer →</span></div>';
+    }).join("");
+    elContent.className="fade";
+    elContent.innerHTML =
+      '<section class="hero">'+
+        '<span class="kicker"><span class="dot"></span>Manual de incorporación</span>'+
+        '<h1>Portafolio del Operador</h1>'+
+        '<p class="lede">Kern calcula en segundos lo que antes tomaba horas de análisis manual '+
+          '— pronóstico, política de inventario, ABC-XYZ, S&OP — y prepara el siguiente paso seguro. '+
+          '<b>Tú decides lo que el modelo no ve, ejecutas lo irreversible y vendes el resultado: '+
+          'el humano produce 10×.</b></p>'+
+        '<div class="cta">'+
+          '<a class="btn btn-primary" href="#rol">Empezar →</a>'+
+          '<a class="btn btn-ghost" href="https://github.com/esstipi-debug/kern/tree/main/documentation/operator" target="_blank" rel="noopener">Ver en GitHub</a>'+
+        '</div>'+
+        '<div class="outcomes">'+
+          '<div class="h">Todo resultado termina en uno de cuatro desenlaces — <b>tres te necesitan a ti</b>:</div>'+
+          '<div class="outcome-grid">'+
+            '<div class="ocard x"><div class="tag"><i></i>EXECUTED</div><div class="when">Se usa cuando el agente ejecutó con seguridad, sin riesgo de negocio pendiente. Tu turno: revisar y archivar.</div></div>'+
+            '<div class="ocard o"><div class="tag"><i></i>OPTIONS</div><div class="when">Cuando hay <i>tradeoffs</i> de negocio que el modelo no ve. Hay una recomendada; tú eliges y autorizas.</div></div>'+
+            '<div class="ocard h"><div class="tag"><i></i>HANDOFF</div><div class="when">Un paso humano-único (llamar, firmar, negociar), ya redactado por el agente. Tú lo ejecutas en el mundo real.</div></div>'+
+            '<div class="ocard e"><div class="tag"><i></i>ESCALATED</div><div class="when">Disputa, legal o gasto sobre el umbral. El agente arma el paquete con SLA; tú confirmas la ruta y cierras.</div></div>'+
+          '</div>'+
+        '</div>'+
+      '</section>'+
+      '<div class="grid-h">Las 6 secciones</div>'+
+      '<div class="cards">'+cards+'</div>'+
+      '<div class="path">'+
+        '<div class="grid-h">Ruta de incorporación — de 0 a operador pleno en 4 semanas</div>'+
+        '<div class="path-row">'+
+          '<div class="pcard"><div class="wk">Semana 1</div><div class="rs">σ_e, EOQ, (s,Q)/(R,S). Corres y revisas un entregable de inventario; apruebas tu primer writeback.</div></div>'+
+          '<div class="pcard"><div class="wk">Semana 2</div><div class="rs">ABC-XYZ, forecasting Croston/gamma. Produces política por segmento y paquete de pronóstico.</div></div>'+
+          '<div class="pcard"><div class="wk">Semana 3</div><div class="rs">Escalaciones, handoffs, DDMRP, landed cost. Cierras los 4 desenlaces con soltura.</div></div>'+
+          '<div class="pcard"><div class="wk">Semana 4</div><div class="rs">Modo SCM: S&OP, cost-to-serve, sourcing. Facilitas un ciclo S&OP completo.</div></div>'+
+          '<div class="pcard"><div class="wk">Continuo</div><div class="rs">Cierras brechas con la biblioteca L3 (23 libros). Subes de Competente a Avanzado.</div></div>'+
+        '</div>'+
+      '</div>';
+    window.scrollTo(0,0);
+  }
+
+  // ---- doc view ----
+  function enhance(c){
+    Array.prototype.forEach.call(c.querySelectorAll("table"),function(t){
+      if(t.parentElement&&t.parentElement.classList.contains("tw"))return;
+      var w=document.createElement("div"); w.className="tw"; t.parentNode.insertBefore(w,t); w.appendChild(t);
+    });
+    Array.prototype.forEach.call(c.querySelectorAll("h1,h2,h3,h4"),function(h){ if(!h.id)h.id=slug(h.textContent); });
+    Array.prototype.forEach.call(c.querySelectorAll("a[href]"),function(a){
+      var href=a.getAttribute("href"); if(!href)return;
+      if(/^https?:\/\//i.test(href)){ a.target="_blank"; a.rel="noopener"; return; }
+      if(href.charAt(0)==="#")return;
+      var hash="", base=href, hi=href.indexOf("#");
+      if(hi>=0){ hash=href.slice(hi); base=href.slice(0,hi); }
+      var name=base.split("/").pop();
+      if(byFile[name]) a.setAttribute("href","#"+byFile[name].id+(hash?"~"+hash.slice(1):""));
+      else if(/\.md$/i.test(name)){ a.setAttribute("href","https://github.com/esstipi-debug/kern/blob/main/"+base.replace(/^(\.\.\/)+/,"")); a.target="_blank"; a.rel="noopener"; }
+    });
+  }
+  function footer(id){
+    var i=idx[id], prev=DOCS[i-1], next=DOCS[i+1], h='<div class="doc-foot">';
+    h += prev ? '<a href="#'+prev.id+'"><span class="dir">← Anterior</span><span class="tt">'+prev.label+'</span></a>'
+              : '<a href="#inicio"><span class="dir">←</span><span class="tt">Inicio</span></a>';
+    h += next ? '<a class="next" href="#'+next.id+'"><span class="dir">Siguiente →</span><span class="tt">'+next.label+'</span></a>'
+              : '<a class="next" href="#inicio"><span class="dir">→</span><span class="tt">Volver al inicio</span></a>';
+    return h+'</div>';
+  }
+  function renderDoc(id,anchor){
+    var d=byId[id]; setActive(d.id);
+    function paint(md){
+      elContent.className="doc fade";
+      elContent.innerHTML=marked.parse(md)+footer(d.id);
+      enhance(elContent);
+      if(anchor){ var t=document.getElementById(anchor); if(t){t.scrollIntoView(); return;} }
+      window.scrollTo(0,0);
+    }
+    if(cache[d.id]){ paint(cache[d.id]); return; }
+    elContent.className=""; elContent.innerHTML='<div class="loading">Cargando…</div>';
+    fetch(DOCS_BASE+d.file).then(function(r){ if(!r.ok)throw new Error(r.status); return r.text(); })
+      .then(function(md){ cache[d.id]=md; paint(md); })
+      .catch(function(e){ elContent.className=""; elContent.innerHTML='<div class="err">No se pudo cargar <code>'+d.file+'</code> ('+e.message+'). Levanta el servidor con <code>uvicorn webapp.app:app</code> y abre <code>/operator</code>.</div>'; });
+  }
+
+  function route(){
+    var raw=(location.hash||"#inicio").slice(1), parts=raw.split("~"), id=parts[0]||"inicio";
+    if(id==="inicio"||!byId[id]) renderHome();
+    else renderDoc(id, parts[1]);
+    document.body.classList.remove("nav-open");
+  }
+
+  // in-page anchor clicks
+  elContent.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a)return;
+    var href=a.getAttribute("href");
+    if(href.indexOf("~")>=0||!document.getElementById(href.slice(1)))return;
+    e.preventDefault(); var t=document.getElementById(href.slice(1)); if(t)t.scrollIntoView();
+  });
+  document.getElementById("menuBtn").addEventListener("click",function(){ document.body.classList.toggle("nav-open"); });
+  document.getElementById("scrim").addEventListener("click",function(){ document.body.classList.remove("nav-open"); });
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+</body>
+</html>

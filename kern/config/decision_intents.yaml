@@ -1,0 +1,51 @@
+# Intenciones de decision del comprador (plan specs/004-preflight, Tarea 6).
+#
+# Cada intencion arma una vista del paso 3 del cockpit con bloques que ya existen. Es dato:
+# sumar una intencion no toca codigo. src/decision_intents.py lo carga y falla cerrado si una
+# intencion nombra un bloque que no existe, repite un id o pide un enlace sin decir a donde.
+#
+# Bloques: preflight (el aviso del Pre-Flight sobre la planilla), tarjeta_compra (la tarjeta de
+# PR-1 prellenada desde la planilla), bandeja_t2 (la bandeja y la firma que el cockpit ya tiene)
+# y enlace (una calculadora de /decisiones, sin prellenado).
+#
+# palabras: una palabra por entrada, sin espacios; se comparan sin tildes ni mayusculas.
+version: 1
+intenciones:
+  - id: reponer_planilla
+    pregunta: "¿Qué tengo que pedir de esta planilla?"
+    palabras: [reponer, reposicion, pedir, faltante, quiebre, planilla]
+    bloques: [preflight, bandeja_t2]
+  - id: aprobar_compra
+    pregunta: "¿Puedo aprobar esta compra sin pasarme del capital de trabajo?"
+    palabras: [aprobar, compra, comprar, capital, dio, caja, presupuesto]
+    bloques: [preflight, tarjeta_compra, bandeja_t2]
+  - id: liquidar_stock
+    pregunta: "¿Conviene liquidar el excedente?"
+    palabras: [liquidar, liquidacion, excedente, obsoleto, remate, scrap]
+    bloques: [enlace]
+    enlace: /decisiones
+    calculadora: Liquidar stock
+  - id: niveles_inventario
+    pregunta: "¿Qué stock de seguridad y punto de pedido necesito?"
+    palabras: [seguridad, colchon, eoq, nivel, niveles]
+    bloques: [enlace]
+    enlace: /decisiones
+    calculadora: Niveles de inventario
+  - id: negociar_proveedor
+    pregunta: "¿Cuánto me conviene negociar con el proveedor?"
+    palabras: [negociar, negociacion, margen, precio]
+    bloques: [enlace]
+    enlace: /decisiones
+    calculadora: Negociación con proveedor
+  - id: cambiar_proveedor
+    pregunta: "¿Me conviene cambiar de proveedor?"
+    palabras: [cambiar, proveedor, alternativo, otif]
+    bloques: [enlace]
+    enlace: /decisiones
+    calculadora: Cambiar proveedor
+  - id: viabilidad_operativa
+    pregunta: "¿El personal alcanza para el volumen?"
+    palabras: [personal, operarios, dotacion, capacidad, turno]
+    bloques: [enlace]
+    enlace: /decisiones
+    calculadora: Viabilidad operativa

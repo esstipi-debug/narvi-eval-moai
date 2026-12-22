@@ -1,0 +1,19 @@
+# Canonical dependency source is pyproject.toml. This file mirrors the runtime
+# core so `pip install -r requirements.txt` works; for the full install prefer:
+#   pip install -e ".[web]"     # engine + web UI
+#   pip install -e ".[dev]"     # + tests / lint
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+openpyxl>=3.1
+PyYAML>=6.0
+
+# The domain-agnostic control plane, split into esstipi-debug/nosilo-core.
+# Declared HERE as well as in pyproject.toml because the two install paths are
+# different and always have been: CI runs `pip install -r requirements-dev.txt`
+# (which includes this file) and never reads pyproject's [project.dependencies],
+# while the Dockerfile runs `pip install -e .` and never reads this file. Listing
+# it in only one place installs it in only one of them.
+#
+# nosilo_core vive en este repo (nosilo_core/), no se instala.

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kern — consola</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/prototype/console.css">
+<script defer src="/static/prototype/tasks.js"></script>
+<script defer src="/static/prototype/console.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al espacio de trabajo</a>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <div>
+        <h1>Kern</h1>
+        <p class="brand-sub">Consola operativa · tarea guiada hacia entregable QA</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <nav class="top-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="/">Dashboard</a>
+        <a class="nav-link" href="/cockpit">Cockpit</a>
+        <a class="nav-link" href="/tower">Tower</a>
+        <a class="nav-link" href="/pricing">Pricing</a>
+      </nav>
+      <span class="chip accent mono" id="endpoint-badge">POST /api/jobs</span>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="desk" tabindex="-1">
+  <section class="panel" aria-labelledby="composer-title">
+    <div class="panel-head">
+      <h2 id="composer-title">Configurar corrida determinista</h2>
+      <span class="chip mono" id="branch-indicator">Base</span>
+    </div>
+
+    <div class="panel-body">
+      <form id="console-form" action="/api/jobs" method="post" novalidate>
+        <fieldset>
+          <legend class="micro">1. Elegí una capacidad operativa</legend>
+          <div class="task-grid" id="task-grid">
+            <label class="task-card is-selected">
+              <input type="radio" name="task_key" value="inventory_optimization" checked>
+              <span class="task-title">Políticas de inventario</span>
+              <span class="task-desc">Punto de reorden, stock de seguridad y tope presupuestario.</span>
+              <span class="task-tag">(s,Q) / (R,S)</span>
+            </label>
+            <label class="task-card">
+              <input type="radio" name="task_key" value="abc_xyz">
+              <span class="task-title">Clasificación ABC-XYZ</span>
+              <span class="task-desc">Matriz 9 celdas por valor anual y variabilidad.</span>
+              <span class="task-tag">Pareto + CV</span>
+            </label>
+            <label class="task-card">
+              <input type="radio" name="task_key" value="pricing">
+              <span class="task-title">Elasticidad y precio óptimo</span>
+              <span class="task-desc">Estima elasticidad por SKU y propone precio objetivo.</span>
+              <span class="task-tag">Margen por SKU</span>
+            </label>
+            <label class="task-card">
+              <input type="radio" name="task_key" value="financial_kpis">
+              <span class="task-title">KPIs financieros</span>
+              <span class="task-desc">Rotación, DIO, GMROI y ciclo de conversión de caja.</span>
+              <span class="task-tag">Capital de trabajo</span>
+            </label>
+            <label class="task-card">
+              <input type="radio" name="task_key" value="leadership_chain">
+              <span class="task-title">Liderazgo CHAIN</span>
+              <span class="task-desc">Perfil 0 a 4, arquetipo y palanca prioritaria.</span>
+              <span class="task-tag">Sin archivo</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="params-inventory_optimization" class="params-group" data-task-params="inventory_optimization">
+          <legend class="micro">2. Parámetros deterministas · Inventario</legend>
+          <div class="fields-grid">
+            <div class="field">
+              <label for="inv-period">Periodicidad</label>
+              <select id="inv-period" name="inv_period" class="input">
+                <option value="W" selected>Semanal (W)</option>
+                <option value="M">Mensual (M)</option>
+                <option value="D">Diaria (D)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inv-service-level">Nivel de servicio objetivo</label>
+              <select id="inv-service-level" name="inv_service_level" class="input mono">
+                <option value="0.90">90 %</option>
+                <option value="0.95" selected>95 %</option>
+                <option value="0.98">98 %</option>
+                <option value="0.99">99 %</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inv-holding-rate">Tasa anual de posesión</label>
+              <span id="inv-holding-hint" class="hint">Fracción sobre costo unitario (0,01 a 2,00).</span>
+              <input id="inv-holding-rate" name="inv_holding_rate" type="number" class="input mono" step="0.01" min="0.01" max="2" value="0.25" required aria-invalid="false" aria-describedby="inv-holding-hint" data-error="err-inv-holding">
+              <div id="err-inv-holding" class="error-msg" hidden></div>
+            </div>
+            <div class="field">
+              <label for="inv-order-cost">Costo fijo por orden</label>
+              <span id="inv-order-hint" class="hint">En la moneda de tu planilla (mayor o igual a 0).</span>
+              <input id="inv-order-cost" name="inv_order_cost" type="number" class="input mono" step="1" min="0" value="75" required aria-invalid="false" aria-describedby="inv-order-hint" data-error="err-inv-order">
+              <div id="err-inv-order" class="error-msg" hidden></div>
+            </div>
+            <div class="field">
+              <label for="inv-budget">Tope presupuestario (opcional)</label>
+              <span id="inv-budget-hint" class="hint">Dejá vacío para dimensionar sin límite de capital.</span>
+              <input id="inv-budget" name="inv_budget" type="number" class="input mono" step="100" min="0" placeholder="Sin tope" aria-invalid="false" aria-describedby="inv-budget-hint" data-error="err-inv-budget">
+              <div id="err-inv-budget" class="error-msg" hidden></div>
+            </div>
+          </div>
+          <div class="check-row mt-md">
+            <input id="inv-diff-class" name="inv_diff_class" type="checkbox">
+            <label for="inv-diff-class">Diferenciar nivel de servicio por clase ABC</label>
+          </div>
+        </fieldset>
+
+        <fieldset id="params-abc_xyz" class="params-group" data-task-params="abc_xyz" hidden disabled>
+          <legend class="micro">2. Parámetros deterministas · ABC-XYZ</legend>
+          <div class="fields-grid">
+            <div class="field">
+              <label for="abc-thresholds">Cortes acumulados ABC</label>
+              <select id="abc-thresholds" name="abc_thresholds" class="input mono">
+                <option value="0.80,0.95" selected>80 / 15 / 5 (estándar)</option>
+                <option value="0.70,0.90">70 / 20 / 10 (estricto)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="abc-cv-cuts">Cortes de variabilidad (CV)</label>
+              <select id="abc-cv-cuts" name="abc_cv_cuts" class="input mono">
+                <option value="0.5,1.0" selected>X &lt; 0,5 · Y &lt; 1,0</option>
+                <option value="0.3,0.8">X &lt; 0,3 · Y &lt; 0,8</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="params-pricing" class="params-group" data-task-params="pricing" hidden disabled>
+          <legend class="micro">2. Parámetros deterministas · Precios</legend>
+          <div class="fields-grid">
+            <div class="field">
+              <label for="price-period">Periodicidad de demanda</label>
+              <select id="price-period" name="price_period" class="input">
+                <option value="W" selected>Semanal (W)</option>
+                <option value="M">Mensual (M)</option>
+                <option value="D">Diaria (D)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="price-cost-ratio">Razón costo / precio</label>
+              <span id="price-cost-hint" class="hint">Usado si el archivo no trae costo unitario (0,05 a 0,99).</span>
+              <input id="price-cost-ratio" name="price_cost_ratio" type="number" class="input mono" step="0.01" min="0.05" max="0.99" value="0.60" required aria-invalid="false" aria-describedby="price-cost-hint" data-error="err-price-cost">
+              <div id="err-price-cost" class="error-msg" hidden></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="params-financial_kpis" class="params-group" data-task-params="financial_kpis" hidden disabled>
+          <legend class="micro">2. Parámetros deterministas · Finanzas</legend>
+          <div class="fields-grid">
+            <div class="field">
+              <label for="fin-dso">Días de cobro DSO (opcional)</label>
+              <span id="fin-dso-hint" class="hint">Dejá vacío si no medís ciclo de conversión.</span>
+              <input id="fin-dso" name="fin_dso" type="number" class="input mono" step="1" min="0" max="365" placeholder="Sin DSO" aria-invalid="false" aria-describedby="fin-dso-hint" data-error="err-fin-dso">
+              <div id="err-fin-dso" class="error-msg" hidden></div>
+            </div>
+            <div class="field">
+              <label for="fin-dpo">Días de pago DPO (opcional)</label>
+              <span id="fin-dpo-hint" class="hint">Días promedio de cuentas por pagar.</span>
+              <input id="fin-dpo" name="fin_dpo" type="number" class="input mono" step="1" min="0" max="365" placeholder="Sin DPO" aria-invalid="false" aria-describedby="fin-dpo-hint" data-error="err-fin-dpo">
+              <div id="err-fin-dpo" class="error-msg" hidden></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="params-leadership_chain" class="params-group" data-task-params="leadership_chain" hidden disabled>
+          <legend class="micro">2. Puntajes CHAIN deterministas (0 a 4)</legend>
+          <div class="chain-grid">
+            <div class="field">
+              <label for="chain-c">C · Colab.</label>
+              <select id="chain-c" name="chain_c" class="input mono"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select>
+            </div>
+            <div class="field">
+              <label for="chain-h">H · Holíst.</label>
+              <select id="chain-h" name="chain_h" class="input mono"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+            </div>
+            <div class="field">
+              <label for="chain-a">A · Adapt.</label>
+              <select id="chain-a" name="chain_a" class="input mono"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select>
+            </div>
+            <div class="field">
+              <label for="chain-i">I · Influy.</label>
+              <select id="chain-i" name="chain_i" class="input mono"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+            </div>
+            <div class="field">
+              <label for="chain-n">N · Narrat.</label>
+              <select id="chain-n" name="chain_n" class="input mono"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+            </div>
+          </div>
+          <div class="field mt-md">
+            <label for="chain-name">Nombre del equipo o referente (opcional)</label>
+            <input id="chain-name" name="chain_name" type="text" class="input" maxlength="80" placeholder="Ej. Equipo Operaciones">
+          </div>
+        </fieldset>
+
+        <fieldset id="data-source-fieldset">
+          <legend class="micro">3. Datos de entrada</legend>
+          <span id="data-hint" class="hint">CSV o Excel con columnas date, product_id, quantity (opcionales unit_cost, lead_time_days). Máximo 25 MB.</span>
+          <div class="field">
+            <label for="file">Archivo CSV o Excel</label>
+            <input id="file" name="file" type="file" class="file-input" accept=".csv,.xlsx,.xls" aria-describedby="data-hint">
+          </div>
+          <div id="sample-row" class="check-row mt-sm">
+            <input id="use-sample" name="use_sample" type="checkbox">
+            <label for="use-sample">Usar dataset de muestra Kern (sample_demand_portfolio.csv)</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="micro">4. Credencial del operador</legend>
+          <span id="apikey-help" class="hint">Solo si este despliegue exige X-API-Key. Se comparte con /tower en este navegador.</span>
+          <div class="field">
+            <label for="apikey">API key</label>
+            <div class="secret-row">
+              <input id="apikey" name="apikey" type="password" class="input" placeholder="X-API-Key" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="apikey-help">
+              <button type="button" id="apikey-toggle" class="btn sm quiet" aria-pressed="false" aria-label="Mostrar API key">Mostrar</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="form-error" class="form-msg" hidden></div>
+        <button type="submit" id="run-btn" class="btn primary">Ejecutar tarea guiada</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="inspector-title">
+    <div class="panel-head">
+      <h2 id="inspector-title" tabindex="-1">Inspector de resultado</h2>
+      <span id="inspector-phase" class="chip mono">Listo</span>
+    </div>
+    <div id="inspector-body" class="inspector-body">
+      <div class="empty-state">
+        <p>Elegí una capacidad, ajustá los parámetros deterministas y ejecutá. El orquestador valida QA, adjunta citas y devuelve caminos acotados sin texto libre.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="apoyo-wrapper" class="apoyo-shell" data-apoyo="cerrado">
+  <button type="button" id="brief-toggle" class="apoyo-pill" aria-expanded="false" aria-controls="brief-drawer">Consulta y simulación</button>
+  <aside id="brief-drawer" class="panel apoyo-drawer" aria-labelledby="brief-drawer-title" hidden>
+    <div class="apoyo-head">
+      <h2 id="brief-drawer-title" tabindex="-1">Consulta libre en rama aislada</h2>
+      <button type="button" id="brief-close" class="btn sm quiet" aria-label="Cerrar consulta libre">Cerrar</button>
+    </div>
+    <p class="hint">Todo cálculo sigue siendo determinista en el servidor. Probar un ajuste acá corre en una rama aislada sin sobrescribir tu corrida base.</p>
+    <div class="apoyo-actions">
+      <button type="button" id="branch-new" class="btn sm">Nueva rama</button>
+      <button type="button" id="branch-return" class="btn sm quiet" hidden>Volver a base</button>
+    </div>
+    <div class="field">
+      <label for="brief">Brief exploratorio o ajuste de contexto</label>
+      <span id="brief-help" class="hint">Úsalo solo para matices en rama aislada; ningún modelo firma ni escribe en el ERP.</span>
+      <textarea id="brief" name="brief" class="input" rows="3" aria-describedby="brief-help" aria-invalid="false" data-error="brief-error" placeholder="Ej. evaluar EOQ por SKU con el archivo cargado"></textarea>
+      <div id="brief-error" class="error-msg" hidden></div>
+    </div>
+    <div class="check-row">
+      <input id="brief-auto" name="brief_auto" type="checkbox">
+      <label for="brief-auto">Permitir clasificación automática (ignora la tarjeta activa)</label>
+    </div>
+    <button type="button" id="branch-run" class="btn">Ejecutar en rama aislada</button>
+  </aside>
+</div>
+
+<div id="console-announcer" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>

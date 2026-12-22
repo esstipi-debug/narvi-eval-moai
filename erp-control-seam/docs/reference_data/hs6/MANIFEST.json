@@ -1,0 +1,21 @@
+{
+  "artifact": "HS.json",
+  "purpose": "Offline UN Comtrade Harmonized System (HS) reference nomenclature table for HS6 prefix validation (0 runtime network calls).",
+  "source_url": "https://comtradeapi.un.org/files/v1/app/reference/HS.json",
+  "http_status": 200,
+  "http_date_utc": "Wed, 09 Dec 2026 19:09:50 GMT",
+  "last_modified": "Tue, 16 Jan 2024 17:08:44 GMT",
+  "etag": "0x8DC16B5CBC68EC5",
+  "content_type": "application/json",
+  "bytes": 1952940,
+  "sha256": "be126fb18bf0b3f34e84872414606847c09b6935b11185946ccb3cc1e6d2b98b",
+  "total_records": 8262,
+  "hs6_six_digit_count": 6897,
+  "hs4_four_digit_count": 1266,
+  "hs2_two_digit_count": 98,
+  "license": "UN Comtrade Open Reference Classification (attribution required; non-exclusive public statistical reference)",
+  "attribution": "United Nations Statistics Division (UNSD) — UN Comtrade Reference Tables (HS.json)",
+  "refresh_cadence": "Annual check; mandatory refresh on WCO HS 2028 entry into force (2028-01-01)",
+  "consumer_slot_candidate": "kern/src/physical/comex.py::ShipmentLine.hs_code (L312) and missing_hs check (L528) — NOT wired yet per repo isolation policy",
+  "taint_status": "VERIFIED_SYS_PINNED_STATIC (human-reviewed offline artifact; zero runtime network fetch)"
+}

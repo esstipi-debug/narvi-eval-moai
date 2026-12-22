@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kern — Diagnóstico gratis y simulador Nivel 0</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/demo/demo.css">
+<script src="/static/demo/demo.js" defer></script>
+<script src="/static/demo/demo_branch.js" defer></script>
+</head>
+<body>
+<div id="demo-root" class="demo-root" data-apoyo="cerrado">
+  <a class="skip-link" href="#main-content" data-i18n="skip">Ir al contenido principal</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <span class="brand">Kern <em>nivel 0</em></span>
+      <nav class="langs" aria-label="Idioma y secciones">
+        <a href="/demo" data-lang="es" aria-current="page">ES</a>
+        <a href="/demo/en" data-lang="en">EN</a>
+        <a class="back" href="/blog">Blog</a>
+        <a class="back" href="/decisiones" data-i18n="navDecisions">Decisiones</a>
+        <a class="back" href="/paquetes" data-i18n="navPacks">Paquetes →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="hero">
+      <p class="kicker" data-i18n="kicker">Diagnóstico gratis · nivel 0 · sin tarjeta · sin tocar tu ERP</p>
+      <h1 data-i18n="h1" data-en="How much capital is tied up in your inventory — and which team pays for each call">Cuánto capital está inmovilizado en tu inventario — y qué área paga cada jugada</h1>
+      <p class="lede" data-i18n="lede">Prueba dos choques reales (campaña comercial y compra con descuento) o sube tu CSV/Excel anónimo. Cada cifra sale del motor determinista; la consulta secundaria solo explica y simula en rama aislada.</p>
+      <p class="note" data-i18n-html="note">Esto es el diagnóstico gratis de Nivel 0. Si el archivo no se entiende o falta un dato, no inventamos un cero. El sprint de dos semanas (1.500–2.500 USD) es aparte: <a href="/paquetes/diagnostico-arranque">ver qué incluye</a>.</p>
+    </section>
+
+    <section class="findings-strip" aria-labelledby="findingsHeading">
+      <div class="strip-head">
+        <h2 id="findingsHeading" data-i18n="findingsH">Hallazgos pre-calculados (clic para inspeccionar)</h2>
+        <span class="chip accent" data-i18n="findingsBadge">Motor determinista · Nivel 0</span>
+      </div>
+      <div id="findingsStrip" class="findings-grid"></div>
+    </section>
+
+    <section class="workspace" aria-label="Mesa de simulación y consulta">
+      <div class="desk-main">
+        <div class="tabs" role="tablist" aria-label="Simuladores y carga Nivel 0">
+          <button id="tabCampana" class="tab-btn" role="tab" type="button" aria-selected="true" tabindex="0" data-i18n="tabCampana">1 · ¿Aguanta la campaña?</button>
+          <button id="tabDescuento" class="tab-btn" role="tab" type="button" aria-selected="false" tabindex="-1" data-i18n="tabDescuento">2 · ¿Conviene el descuento?</button>
+          <button id="tabArchivo" class="tab-btn" role="tab" type="button" aria-selected="false" tabindex="-1" data-i18n="tabArchivo">3 · Tu propio CSV / Excel</button>
+        </div>
+
+        <div id="panelCampana" class="sheet" role="tabpanel" aria-labelledby="tabCampana">
+          <h2 data-i18n="campH2">Simulador de campaña vs. inventario y reposiciones</h2>
+          <p class="subcopy" data-i18n="campSub">Marketing propone subir la demanda. Mira si quiebras, cuántos días debes esperar o cuánto cuesta cubrir con flete urgente.</p>
+          <div class="form-grid">
+            <div class="field"><label for="cSku">SKU</label><input id="cSku" value="SKU-PROMO"></div>
+            <div class="field"><label for="cStock" data-i18n="lblStockIni">Stock hoy (u)</label><input id="cStock" type="number" value="1170" min="0"></div>
+            <div class="field"><label for="cDem" data-i18n="lblDemBase">Demanda base / día</label><input id="cDem" type="number" value="60" min="1"></div>
+            <div class="field"><label for="cInicio" data-i18n="lblInicio">Inicio campaña (día)</label><input id="cInicio" type="number" value="5" min="1" max="180"></div>
+            <div class="field"><label for="cDur" data-i18n="lblDur">Duración (días)</label><input id="cDur" type="number" value="14" min="1" max="90"></div>
+            <div class="field"><label for="cLift" data-i18n="lblLift">Alza esperada (%)</label><input id="cLift" type="number" value="60" min="0" max="1000"></div>
+            <div class="field"><label for="cRepDia" data-i18n="lblRepDia">Próxima OC llega (día)</label><input id="cRepDia" type="number" value="20" min="1" max="365"></div>
+            <div class="field"><label for="cRepQty" data-i18n="lblRepQty">Cantidad OC (u)</label><input id="cRepQty" type="number" value="3000" min="0"></div>
+            <div class="field"><label for="cHoriz" data-i18n="lblHoriz">Horizonte (días)</label><input id="cHoriz" type="number" value="60" min="7" max="180"></div>
+          </div>
+          <div class="row actions-row">
+            <button id="runCampana" class="btn btn-primary" type="button" data-i18n="btnCampana">Simular campaña →</button>
+          </div>
+          <p id="campErr" class="err" role="alert" aria-live="polite"></p>
+          <div id="campOut" class="out-box"></div>
+        </div>
+
+        <div id="panelDescuento" class="sheet" role="tabpanel" aria-labelledby="tabDescuento" hidden>
+          <h2 data-i18n="descH2">Compra por volumen: Compras vs. Finanzas y Operación</h2>
+          <p class="subcopy" data-i18n="descSub">Un descuento unitario puede disparar capital inmovilizado y costo de bodega. Si no declaras peso o vida útil, queda marcado «No medido».</p>
+          <div class="form-grid">
+            <div class="field"><label for="dSku">SKU</label><input id="dSku" value="SKU-VOLUMEN"></div>
+            <div class="field"><label for="dDemAnual" data-i18n="lblDemAnual">Demanda anual (u)</label><input id="dDemAnual" type="number" value="1200" min="1"></div>
+            <div class="field"><label for="dStd" data-i18n="lblStdSem">Desv. semanal (u)</label><input id="dStd" type="number" value="8" min="0"></div>
+            <div class="field"><label for="dLt" data-i18n="lblLtSem">Plazo entrega (sem)</label><input id="dLt" type="number" value="2" min="0.5" step="0.5"></div>
+            <div class="field"><label for="dCosto" data-i18n="lblCostoU">Costo unitario (moneda)</label><input id="dCosto" type="number" value="25" min="0.01" step="0.5"></div>
+            <div class="field"><label for="dLoteAct" data-i18n="lblLoteAct">Lote actual (u)</label><input id="dLoteAct" type="number" value="100" min="1"></div>
+            <div class="field"><label for="dLoteProp" data-i18n="lblLoteProp">Lote oferta (u)</label><input id="dLoteProp" type="number" value="800" min="1"></div>
+            <div class="field"><label for="dDescPct" data-i18n="lblDescPct">Descuento oferta (%)</label><input id="dDescPct" type="number" value="2" min="0" max="90" step="0.5"></div>
+            <div class="field"><label for="dHold" data-i18n="lblHold">Tasa mantener (%/año)</label><input id="dHold" type="number" value="30" min="1" max="200"></div>
+            <div class="field"><label for="dWacc">WACC (%/año)</label><input id="dWacc" type="number" value="12" min="1" max="150"></div>
+            <div class="field"><label for="dPeso" data-i18n="lblPeso">Peso u. kg (opcional)</label><input id="dPeso" type="number" placeholder="No medido" min="0.01" step="0.1"></div>
+            <div class="field"><label for="dDist" data-i18n="lblDist">Distancia km (opcional)</label><input id="dDist" type="number" placeholder="No medido" min="1"></div>
+          </div>
+          <div class="row actions-row">
+            <button id="runDescuento" class="btn btn-primary" type="button" data-i18n="btnDescuento">Medir impacto entre áreas →</button>
+          </div>
+          <p id="descErr" class="err" role="alert" aria-live="polite"></p>
+          <div id="descOut" class="out-box"></div>
+        </div>
+
+        <div id="panelArchivo" class="sheet" role="tabpanel" aria-labelledby="tabArchivo" hidden>
+          <h2 data-i18n="fileH2">Sube tu archivo anónimo o prueba un ejemplo en 1 clic</h2>
+          <div class="row sample-row">
+            <button id="runSampleStock" class="btn btn-ghost btn-sm" type="button" data-i18n="btnSampleStock">Ejemplo stock (8 SKUs)</button>
+            <button id="runSampleSales" class="btn btn-ghost btn-sm" type="button" data-i18n="btnSampleSales">Ejemplo ventas (52 semanas)</button>
+          </div>
+          <label class="drop" for="fileAdvisor">
+            <input id="fileAdvisor" type="file" accept=".csv,.xlsx,.xlsm,.xls">
+            <span class="drop-copy">
+              <strong data-i18n="dropTitle">CSV o Excel anónimo (máx. 5 MB / 5.000 filas)</strong>
+              <span id="fileAdvName" class="drop-name" data-i18n="dropHint">Puedes anonimizar los SKU (SKU-001) y borrar proveedores.</span>
+            </span>
+          </label>
+          <div class="row actions-row">
+            <button id="runInspectUpload" class="btn btn-primary" type="button" data-i18n="btnInspect">Analizar archivo (Nivel 0) →</button>
+            <a class="btn btn-ghost btn-sm" href="/static/demo/plantilla_stock.csv" download>plantilla_stock.csv ↓</a>
+          </div>
+          <p id="fileErr" class="err" role="alert" aria-live="polite"></p>
+          <div id="mappingBox" class="out-box hidden"></div>
+          <div id="fileOut" class="out-box"></div>
+
+          <details class="legacy">
+            <summary data-i18n="legacySummary">Descargar diagnóstico completo en Excel o medir brecha de plazos de entrega (opcional)</summary>
+            <div class="legacy-body">
+              <p class="subcopy" data-i18n="legacyDesc">Si deseas el libro Excel trazable fila a fila o cruzar recepciones vs. demanda, deja tu correo para emitir el archivo temporal:</p>
+              <div class="legacy-grid">
+                <div class="field">
+                  <label for="legacyEmail" data-i18n="lblLegacyEmail">Correo para emitir libro</label>
+                  <input id="legacyEmail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@empresa.com">
+                </div>
+                <div class="field">
+                  <label for="legacyMode" data-i18n="lblLegacyMode">Tipo de libro</label>
+                  <select id="legacyMode">
+                    <option value="stock">Excel diagnóstico de stock</option>
+                    <option value="lead">Plazos de entrega (recepciones)</option>
+                    <option value="value">Brecha valorizada (2 archivos)</option>
+                  </select>
+                </div>
+                <div id="legacyFile2Wrap" class="field hidden">
+                  <label for="legacyFile2" data-i18n="lblLegacyFile2">Archivo de demanda (para brecha)</label>
+                  <input id="legacyFile2" type="file" accept=".csv,.xlsx,.xlsm,.xls">
+                </div>
+              </div>
+              <div class="row actions-row">
+                <button id="runLegacySample" class="btn btn-ghost btn-sm" type="button" data-i18n="legacySample">Generar Excel con ejemplo</button>
+                <button id="runLegacyUpload" class="btn btn-primary btn-sm" type="button" data-i18n="legacyUpload">Generar Excel con mi archivo</button>
+              </div>
+              <p id="legacyOut" class="stat-sub" aria-live="polite"></p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <aside id="apoyoDrawer" class="chat-panel" aria-labelledby="apoyoTitle" hidden>
+        <div class="rama-barra">
+          <div class="rama-meta">
+            <span id="ramaEstado" class="rama-tag" data-aislada="0" data-i18n="branchBase">Rama base</span>
+            <span id="ramaFoco" class="rama-foco" data-i18n="chatCtxDefault">Contexto activo: Simulador de campaña</span>
+          </div>
+          <div class="rama-acciones">
+            <button id="btnNuevaRama" class="btn btn-ghost btn-sm" type="button" data-i18n="btnNewBranch">Nueva rama</button>
+            <button id="btnVolverBase" class="btn btn-ghost btn-sm" type="button" data-i18n="btnBackBase" hidden>Volver a base</button>
+            <button id="btnCerrarApoyo" class="btn btn-quiet btn-sm" type="button" aria-label="Cerrar panel de consulta y simulación" data-i18n="btnCloseDrawer">Cerrar</button>
+          </div>
+        </div>
+        <div class="chat-head">
+          <h2 id="apoyoTitle" class="chat-title" data-i18n="chatTitle">Consulta y simulación (Rama aislada)</h2>
+          <span id="chatCounter" class="chat-meta">6/6</span>
+        </div>
+        <div id="chatCtx" class="chat-meta" data-i18n="chatCtxDefault">Contexto activo: Simulador de campaña</div>
+        <div id="branchLab" class="branch-lab"></div>
+        <div id="chatLog" class="chat-log" role="log" aria-live="polite" tabindex="0"></div>
+        <div id="quickRow" class="quick-row" role="group" aria-label="Simulaciones rápidas"></div>
+        <form id="chatForm" class="chat-form">
+          <label class="sr" for="chatInput" data-i18n="lblChatInput">Consulta operativa o simulación contrafactual</label>
+          <input id="chatInput" type="text" maxlength="400" autocomplete="off" placeholder="Pregunta sobre tus números o prueba otra jugada...">
+          <button id="chatSend" class="btn btn-primary btn-sm" type="submit" data-i18n="chatSend">Enviar</button>
+        </form>
+        <p class="drawer-note" data-i18n="drawerNote">Solo explica y simula sobre el motor determinista; nunca escribe en tu ERP.</p>
+      </aside>
+    </section>
+
+    <section class="limits" aria-label="Alcance del motor">
+      <div class="limit-card">
+        <h2 id="doesH" data-i18n="doesH">Qué hace este motor (hoy)</h2>
+        <ul id="doesList">
+          <li>Simula campañas y compras con matemática determinista (HiGHS / LP y políticas de inventario), nunca con un LLM.</li>
+          <li>Audita tus CSV/Excel antes de calcular (stock negativo, duplicados, costos en cero, códigos sin ceros).</li>
+          <li>Muestra qué área gana y qué área paga cada jugada, y declara «No medido» cuando falta un dato.</li>
+        </ul>
+      </div>
+      <div class="limit-card">
+        <h2 id="doesNotH" data-i18n="doesNotH">Qué NO hace</h2>
+        <ul id="doesNotList">
+          <li>No reemplaza tu ERP/WMS ni escribe en producción sin aprobación humana firmada y rollback.</li>
+          <li>No adivina costos, plazos o ahorros ni garantiza ROI antes de medir tu operación.</li>
+          <li>No arregla por sí solo bonos torcidos, atajos en bodega o resistencia en piso: para eso está el <a href="/paquetes/diagnostico-arranque">Diagnóstico de Arranque</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <button id="apoyoToggle" class="apoyo-fab" type="button" aria-controls="apoyoDrawer" aria-expanded="false" data-i18n="apoyoToggle">Consulta y simulación</button>
+</div>
+</body>
+</html>

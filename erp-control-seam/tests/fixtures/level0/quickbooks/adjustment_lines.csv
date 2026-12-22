@@ -1,0 +1,5 @@
+Date,Num,Product/Service,Qty,Memo/Description,Created By,Location
+11/15/2026,ADJ-1,Widget A,-2,Damaged in aisle 4,Warehouse Lead,Main DC
+11/15/2026,ADJ-2,Widget B,1,,Warehouse Lead,Main DC
+11/16/2026,ADJ-3,Widget A,-1,Count correction,,Main DC
+13/11/2026,ADJ-4,Widget A,-3,Shrink,Warehouse Lead,Main DC

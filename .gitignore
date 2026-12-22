@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+*.sqlite3
+output/
+deliverables/
+kern/webapp/_jobs_output/
+kern/webapp/_demo_output/
+narvi-plataforma/.vivo/
+narvi-plataforma/publicada.html

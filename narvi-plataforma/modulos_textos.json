@@ -1,0 +1,66 @@
+{
+ "nota": "Qué le dice cada ventana de módulo a quien opera. Los escribe la plataforma a partir del catálogo de arquitectura de Narvi, en lenguaje de operación y sin referencias internas. Lo del dueño (estado del catálogo, repo, licencia, modalidad) va en Procedencia. La página y el cerebro de Gobernanza leen este mismo archivo.",
+ "modulos": {
+  "Kern": {
+   "funcion": "Inventario y compra",
+   "para_que": "Calcula cuánto y cuándo reponer con reglas fijas, vigila el stock con sus monitores y deja cada propuesta esperando tu firma.",
+   "completaria": "Ya está conectado: es el que alimenta el Centro, la Evidencia y el Registro.",
+   "flujo": "kern/operacion"
+  },
+  "Mellon": {
+   "funcion": "Adopción en planta",
+   "para_que": "Doctrina y kit de campo para que el piso adopte el sistema sin pasos de más, con una protección que prueba los cambios antes de que lleguen a la operación.",
+   "flujo": "mellon/ithildin-bpi2019-demo"
+  },
+  "Cockpit": {
+   "funcion": "Comparar y firmar",
+   "para_que": "Es la página donde la persona compara, elige y firma. No calcula: cada número sale de Kern.",
+   "completaria": "La firma: hoy «Firmar en el Cockpit» solo avisa que el prototipo no firma."
+  },
+  "Núcleo común": {
+   "funcion": "Aprobación y registro",
+   "para_que": "La aprobación firmada, la escritura con marcha atrás y el registro de lo que hace cada herramienta, para todos los productos.",
+   "completaria": "La bitácora de firmas y de lo deshecho, que esta corrida no trae."
+  },
+  "Narya": {
+   "funcion": "Andon de piso",
+   "para_que": "El aviso de piso: llama primero al supervisor, con crédito compartido por turno y sin puntaje individual.",
+   "completaria": "Los avisos de piso, junto a las alertas."
+  },
+  "CaE": {
+   "funcion": "Cumplimiento ISO",
+   "para_que": "Arma la evidencia de ISO 9001 con lo que ya pasa en el WMS y en el ERP, sin formularios y sin escribirles."
+  },
+  "Costura de compras": {
+   "funcion": "Compras sobre el ERP",
+   "para_que": "Se pone delante del ERP en las compras: firma con nombre, reserva contra la orden de compra, recepción en el muelle y conciliación.",
+   "completaria": "Los pedidos en camino y las recepciones, de donde sale el lead time medido: hoy la capa de retraso dice «sin dato».",
+   "flujo": "costura-de-compras/muelle-dc-01"
+  },
+  "Mesa de Negociación": {
+   "funcion": "Negociación de compras",
+   "para_que": "Prepara la mesa con techo de absorción físico y financiero, y avisa cuando un lote exige bodega externa o doble flete antes de negociar.",
+   "completaria": "El techo de compra y los avisos de capacidad externa, junto a los pedidos de compra.",
+   "flujo": "mesa-de-negociacion/negociacion"
+  },
+  "Sting": {
+   "funcion": "Fricción mal puesta",
+   "para_que": "Detecta dónde el sistema le pone fricción al trabajo, antes de salir en vivo y en las primeras semanas. Mide por clase de transacción y por turno, nunca por persona.",
+   "completaria": "Dónde se traba el trabajo, por turno."
+  },
+  "FDS 2.0": {
+   "funcion": "Despliegue (servicio)",
+   "para_que": "Es el servicio de despliegue: personas que hacen la auditoría de campo y acompañan la puesta en marcha, con un control a los 90 días. No es software."
+  },
+  "Plataforma": {
+   "funcion": "Puerta única y gobierno",
+   "para_que": "Puerta única de Narvi: reúne cuatro capacidades operativas claras, muestra la flota verificada y deja ensayar decisiones antes de firmar en el Cockpit.",
+   "completaria": "Es esta pantalla: cruza los sobres verificados de cada módulo sin compartir bases."
+  },
+  "Narvi Taller": {
+   "funcion": "Talleres y maestranzas",
+   "para_que": "Revisa exportaciones de talleres industriales y maestranzas sin entrar a su sistema: mide contención en colas, controla liberación de órdenes y verifica el cuadre contable antes de decidir.",
+   "completaria": "Las órdenes de taller y la reconciliación contable del período sobre planillas exportadas."
+  }
+ }
+}

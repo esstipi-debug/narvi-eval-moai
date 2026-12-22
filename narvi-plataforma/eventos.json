@@ -1,0 +1,1138 @@
+{
+ "contrato": "event-envelope/1",
+ "verificador": {
+  "repo": "mellon",
+  "archivo": "contracts/event-envelope/envelope.py",
+  "commit": "eval-export"
+ },
+ "flujos": [
+  {
+   "archivo": "costura.jsonl",
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "sobres": 10,
+   "desde": "2026-11-18T14:01:00Z",
+   "hasta": "2026-11-18T15:10:00Z",
+   "ultima_huella": "80ece0bb3298c578339bf631c0e3be7732ffc8297df24181f1d1449c38e6c556",
+   "por_clase": {
+    "record": 10
+   }
+  },
+  {
+   "archivo": "kern.jsonl",
+   "productor": "kern",
+   "flujo": "operacion",
+   "sobres": 31,
+   "desde": "2026-11-22T12:00:00Z",
+   "hasta": "2026-11-22T13:09:45Z",
+   "ultima_huella": "ec4a8cdb021ba7a5a6f2280bd1ed6eee7583c22c87f0a51d7d2d057b6153ffdd",
+   "por_clase": {
+    "alert": 13,
+    "execution": 2,
+    "proposal": 4,
+    "record": 5,
+    "signature": 6,
+    "undo": 1
+   }
+  },
+  {
+   "archivo": "mellon.jsonl",
+   "productor": "mellon",
+   "flujo": "ithildin-bpi2019-demo",
+   "sobres": 3,
+   "desde": "2019-01-16T09:07:00Z",
+   "hasta": "2019-01-16T09:07:00Z",
+   "ultima_huella": "e6138d7699b62359544cd0de2b8d2826b150dd3e8d8b5bdd714fef2c952f453b",
+   "por_clase": {
+    "alert": 3
+   }
+  },
+  {
+   "archivo": "mesa.jsonl",
+   "productor": "mesa-de-negociacion",
+   "flujo": "negociacion",
+   "sobres": 2,
+   "desde": "2026-11-29T00:00:00Z",
+   "hasta": "2026-11-29T00:00:00Z",
+   "ultima_huella": "6547bea1d8b2745c5872f5ec86a8a67482f012dd498122b6db1c7ad6b4529667",
+   "por_clase": {
+    "proposal": 2
+   }
+  }
+ ],
+ "sobres": [
+  {
+   "productor": "mellon",
+   "flujo": "ithildin-bpi2019-demo",
+   "seq": 1,
+   "clase": "alert",
+   "tipo": "ithildin.action.rejected",
+   "resumen": "Ithildin REJECTED_MODE_FORBIDS_MUTATION for bpi2019-erp-writeback-01 on sap-s4hana-mm (IRREVERSIBLE)",
+   "cuando": "2019-01-16T09:07:00Z",
+   "objetos": [
+    {
+     "id": "sap-s4hana-mm",
+     "type": "target-system"
+    },
+    {
+     "id": "bpi2019-erp-writeback-01",
+     "type": "action"
+    }
+   ],
+   "rol": "staging-guard",
+   "firma": null
+  },
+  {
+   "productor": "mellon",
+   "flujo": "ithildin-bpi2019-demo",
+   "seq": 2,
+   "clase": "alert",
+   "tipo": "ithildin.action.rejected",
+   "resumen": "Ithildin PROMPT_INJECTION_CONTROL_FIELD for bpi2019-ai-query-02 on sap-s4hana-mm (READ)",
+   "cuando": "2019-01-16T09:07:00Z",
+   "objetos": [
+    {
+     "id": "sap-s4hana-mm",
+     "type": "target-system"
+    },
+    {
+     "id": "bpi2019-ai-query-02",
+     "type": "action"
+    }
+   ],
+   "rol": "staging-guard",
+   "firma": null
+  },
+  {
+   "productor": "mellon",
+   "flujo": "ithildin-bpi2019-demo",
+   "seq": 3,
+   "clase": "alert",
+   "tipo": "ithildin.boundary.rejected",
+   "resumen": "Boundary PROMPT_INJECTION_CONTROL_FIELD on sap-s4hana-mm (bpi2019-ai-query-02): Forbidden control key(s) smuggled in payload: $.auto_approve",
+   "cuando": "2019-01-16T09:07:00Z",
+   "objetos": [
+    {
+     "id": "sap-s4hana-mm",
+     "type": "target-system"
+    },
+    {
+     "id": "bpi2019-ai-query-02",
+     "type": "action"
+    }
+   ],
+   "rol": "boundary-fence",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 1,
+   "clase": "record",
+   "tipo": "muelle.gate_arrived",
+   "resumen": "Llegada a la puerta de la entrega DEL-M1 (OC PO-M1).",
+   "cuando": "2026-11-18T14:01:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M1",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M1",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 2,
+   "clase": "record",
+   "tipo": "muelle.weighed_in",
+   "resumen": "Pesaje de entrada de la entrega DEL-M1 (OC PO-M1).",
+   "cuando": "2026-11-18T14:02:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M1",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M1",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 3,
+   "clase": "record",
+   "tipo": "muelle.unloading",
+   "resumen": "Descarga de la entrega DEL-M1 (OC PO-M1).",
+   "cuando": "2026-11-18T14:03:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M1",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M1",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 4,
+   "clase": "record",
+   "tipo": "muelle.blocked_103",
+   "resumen": "Recepcion en cuarentena (103) de la entrega DEL-M1 (OC PO-M1).",
+   "cuando": "2026-11-18T14:04:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M1",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M1",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 5,
+   "clase": "record",
+   "tipo": "muelle.blind_count",
+   "resumen": "Conteo ciego de la entrega DEL-M1 (OC PO-M1).",
+   "cuando": "2026-11-18T14:10:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M1",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M1",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "contador",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 6,
+   "clase": "record",
+   "tipo": "muelle.gate_arrived",
+   "resumen": "Llegada a la puerta de la entrega DEL-M2 (OC PO-M2).",
+   "cuando": "2026-11-18T15:01:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M2",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M2",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 7,
+   "clase": "record",
+   "tipo": "muelle.weighed_in",
+   "resumen": "Pesaje de entrada de la entrega DEL-M2 (OC PO-M2).",
+   "cuando": "2026-11-18T15:02:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M2",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M2",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 8,
+   "clase": "record",
+   "tipo": "muelle.unloading",
+   "resumen": "Descarga de la entrega DEL-M2 (OC PO-M2).",
+   "cuando": "2026-11-18T15:03:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M2",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M2",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 9,
+   "clase": "record",
+   "tipo": "muelle.blocked_103",
+   "resumen": "Recepcion en cuarentena (103) de la entrega DEL-M2 (OC PO-M2).",
+   "cuando": "2026-11-18T15:04:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M2",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M2",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "nodo-muelle",
+   "firma": null
+  },
+  {
+   "productor": "costura-de-compras",
+   "flujo": "muelle-dc-01",
+   "seq": 10,
+   "clase": "record",
+   "tipo": "muelle.blind_count",
+   "resumen": "Conteo ciego de la entrega DEL-M2 (OC PO-M2).",
+   "cuando": "2026-11-18T15:10:00Z",
+   "objetos": [
+    {
+     "id": "DEL-M2",
+     "type": "entrega"
+    },
+    {
+     "id": "PO-M2",
+     "type": "orden-de-compra"
+    }
+   ],
+   "rol": "contador",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 1,
+   "clase": "alert",
+   "tipo": "rop_breach",
+   "resumen": "rop_breach (high) para SKU-104",
+   "cuando": "2026-11-22T12:00:00Z",
+   "objetos": [
+    {
+     "id": "SKU-104",
+     "type": "sku"
+    }
+   ],
+   "rol": "monitor",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 2,
+   "clase": "alert",
+   "tipo": "excess_growing",
+   "resumen": "excess_growing (medium) para SKU-311",
+   "cuando": "2026-11-22T12:01:00Z",
+   "objetos": [
+    {
+     "id": "SKU-311",
+     "type": "sku"
+    }
+   ],
+   "rol": "monitor",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 3,
+   "clase": "execution",
+   "tipo": "excess_growing.t1",
+   "resumen": "Revisar el exceso de SKU-311: dentro de su banda, corre solo.",
+   "cuando": "2026-11-22T12:02:00Z",
+   "objetos": [
+    {
+     "id": "SKU-311",
+     "type": "sku"
+    }
+   ],
+   "rol": "autonomia-t1",
+   "firma": "autorizacion-permanente:excess_growing"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 4,
+   "clase": "proposal",
+   "tipo": "rop_breach.t2",
+   "resumen": "Reponer 60 unidades de SKU-104: espera firma.",
+   "cuando": "2026-11-22T12:03:00Z",
+   "objetos": [
+    {
+     "id": "SKU-104",
+     "type": "sku"
+    }
+   ],
+   "rol": "orquestador",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 5,
+   "clase": "proposal",
+   "tipo": "rop_breach.t2",
+   "resumen": "Bajar el punto de pedido de SKU-207 de 80 a 55: espera firma.",
+   "cuando": "2026-11-22T12:04:00Z",
+   "objetos": [
+    {
+     "id": "SKU-207",
+     "type": "sku"
+    }
+   ],
+   "rol": "orquestador",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 6,
+   "clase": "signature",
+   "tipo": "rop_breach.aprobada",
+   "resumen": "Propuesta aprobada: Reponer 60 unidades de SKU-104: espera firma.",
+   "cuando": "2026-11-22T12:18:00Z",
+   "objetos": [
+    {
+     "id": "SKU-104",
+     "type": "sku"
+    }
+   ],
+   "rol": "aprobador",
+   "firma": "autonomia:848e25e63aef4ad8b5956a6ce9a9b20b"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 7,
+   "clase": "execution",
+   "tipo": "escritura.aplicada",
+   "resumen": "Escritura aplicada en SKU-104/punto_de_pedido.",
+   "cuando": "2026-11-22T12:19:00Z",
+   "objetos": [
+    {
+     "id": "SKU-104/punto_de_pedido",
+     "type": "destino"
+    }
+   ],
+   "rol": "aprobador",
+   "firma": "escritura:sku-104-reponer-1"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 8,
+   "clase": "signature",
+   "tipo": "rop_breach.rechazada",
+   "resumen": "Propuesta rechazada: Bajar el punto de pedido de SKU-207 de 80 a 55: espera firma.",
+   "cuando": "2026-11-22T12:22:00Z",
+   "objetos": [
+    {
+     "id": "SKU-207",
+     "type": "sku"
+    }
+   ],
+   "rol": "aprobador",
+   "firma": "autonomia:df4ffbca9b3f45d4af323248bc3c9572"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 9,
+   "clase": "alert",
+   "tipo": "lead_time_drift.t3",
+   "resumen": "El plazo del proveedor de SKU-415 se corrio: decide una persona.",
+   "cuando": "2026-11-22T12:25:00Z",
+   "objetos": [
+    {
+     "id": "SKU-415",
+     "type": "sku"
+    }
+   ],
+   "rol": "orquestador",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 10,
+   "clase": "undo",
+   "tipo": "escritura.deshecha",
+   "resumen": "Escritura deshecha en SKU-104/punto_de_pedido.",
+   "cuando": "2026-11-22T12:40:00Z",
+   "objetos": [
+    {
+     "id": "SKU-104/punto_de_pedido",
+     "type": "destino"
+    }
+   ],
+   "rol": "aprobador",
+   "firma": "escritura:sku-104-reponer-1"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 11,
+   "clase": "record",
+   "tipo": "agent.fleet.telemetry",
+   "resumen": "Agent doc-quarantine: 1 proposals, accept 0bps, override 0bps, unwind 0bps, tokens 0.",
+   "cuando": "2026-11-22T13:00:00Z",
+   "objetos": [
+    {
+     "id": "doc-quarantine",
+     "type": "agent"
+    }
+   ],
+   "rol": "agent-fleet-governor",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 12,
+   "clase": "alert",
+   "tipo": "agent.fleet.alert",
+   "resumen": "Budget exceeded for Agent mcp-externo: 1 proposals, accept 0bps, override 0bps, unwind 10000bps, tokens 3300.",
+   "cuando": "2026-11-22T13:00:00Z",
+   "objetos": [
+    {
+     "id": "mcp-externo",
+     "type": "agent"
+    }
+   ],
+   "rol": "agent-fleet-governor",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 13,
+   "clase": "record",
+   "tipo": "agent.fleet.telemetry",
+   "resumen": "Agent scm-agent: 2 proposals, accept 5000bps, override 5000bps, unwind 0bps, tokens 3020.",
+   "cuando": "2026-11-22T13:00:00Z",
+   "objetos": [
+    {
+     "id": "scm-agent",
+     "type": "agent"
+    }
+   ],
+   "rol": "agent-fleet-governor",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 14,
+   "clase": "record",
+   "tipo": "sting.canary.ok",
+   "resumen": "Sting canaries po_release/day: missed 0/2 (0bps), rate 300bps.",
+   "cuando": "2026-11-22T13:02:00Z",
+   "objetos": [
+    {
+     "id": "po_release",
+     "type": "tx-class"
+    },
+    {
+     "id": "day",
+     "type": "shift"
+    }
+   ],
+   "rol": "sting-sentinel",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 15,
+   "clase": "alert",
+   "tipo": "sting.canary.alert",
+   "resumen": "Sting canaries receiving/night: missed 1/1 (10000bps), rate 300bps.",
+   "cuando": "2026-11-22T13:02:00Z",
+   "objetos": [
+    {
+     "id": "receiving",
+     "type": "tx-class"
+    },
+    {
+     "id": "night",
+     "type": "shift"
+    }
+   ],
+   "rol": "sting-sentinel",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 16,
+   "clase": "alert",
+   "tipo": "sting.irb12.alert",
+   "resumen": "Sting IRB-12 receiving/day (attack): score 58/100, band guarded_51_70, rung A2_or_A3_blind_count.",
+   "cuando": "2026-11-22T13:02:00Z",
+   "objetos": [
+    {
+     "id": "receiving",
+     "type": "tx-class"
+    },
+    {
+     "id": "day",
+     "type": "shift"
+    }
+   ],
+   "rol": "sting-sentinel",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 17,
+   "clase": "record",
+   "tipo": "sting.capture.ok",
+   "resumen": "Sting capture po_release/day: governed 8600bps, shadow bypass 1400bps, exit_ready=True.",
+   "cuando": "2026-11-22T13:02:00Z",
+   "objetos": [
+    {
+     "id": "po_release",
+     "type": "tx-class"
+    },
+    {
+     "id": "day",
+     "type": "shift"
+    }
+   ],
+   "rol": "sting-sentinel",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 18,
+   "clase": "alert",
+   "tipo": "sting.capture.alert",
+   "resumen": "Sting capture po_release/night: governed 6400bps, shadow bypass 3600bps, exit_ready=False.",
+   "cuando": "2026-11-22T13:02:00Z",
+   "objetos": [
+    {
+     "id": "po_release",
+     "type": "tx-class"
+    },
+    {
+     "id": "night",
+     "type": "shift"
+    }
+   ],
+   "rol": "sting-sentinel",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 19,
+   "clase": "proposal",
+   "tipo": "doc.po_followup_email.proposal",
+   "resumen": "Verified proposal from eml-po-1040 (po_followup_email) for PO-1040: eta_delay=4d, freight_var=0bps.",
+   "cuando": "2026-11-22T13:04:00Z",
+   "objetos": [
+    {
+     "id": "eml-po-1040",
+     "type": "document"
+    },
+    {
+     "id": "PO-1040",
+     "type": "po"
+    }
+   ],
+   "rol": "doc-quarantine-gate",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 20,
+   "clase": "alert",
+   "tipo": "doc.shipping_freight_pdf.rejected",
+   "resumen": "Rejected document pdf-hostil-778 (shipping_freight_pdf) for PO-9999: hostile_prompt_injection, supplier_po_mismatch, sku_po_mismatch, freight_overcharge.",
+   "cuando": "2026-11-22T13:04:00Z",
+   "objetos": [
+    {
+     "id": "pdf-hostil-778",
+     "type": "document"
+    },
+    {
+     "id": "PO-9999",
+     "type": "po"
+    }
+   ],
+   "rol": "doc-quarantine-gate",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 21,
+   "clase": "proposal",
+   "tipo": "delivery.recovery.proposal",
+   "resumen": "T2 delivery recovery for ORD-504: expedite (margin 3098bps, shortage 40u).",
+   "cuando": "2026-11-22T13:06:00Z",
+   "objetos": [
+    {
+     "id": "ORD-504",
+     "type": "order"
+    },
+    {
+     "id": "SKU-104",
+     "type": "sku"
+    }
+   ],
+   "rol": "delivery-recovery",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 22,
+   "clase": "alert",
+   "tipo": "collections.dispute_pause",
+   "resumen": "Pause collections on invoice INV-9040 (order ORD-504): incomplete_delivery_shortage, shortage 40u.",
+   "cuando": "2026-11-22T13:06:00Z",
+   "objetos": [
+    {
+     "id": "ORD-504",
+     "type": "order"
+    },
+    {
+     "id": "INV-9040",
+     "type": "invoice"
+    },
+    {
+     "id": "CLI-7610",
+     "type": "customer"
+    }
+   ],
+   "rol": "delivery-recovery",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 23,
+   "clase": "record",
+   "tipo": "governance.deployment_level.capped",
+   "resumen": "Workflow replenishment capped at L2 (max L4): deployment_level_capped_to_t2",
+   "cuando": "2026-11-22T13:08:00Z",
+   "objetos": [
+    {
+     "id": "replenishment",
+     "type": "workflow"
+    }
+   ],
+   "rol": "governance-engine",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 24,
+   "clase": "signature",
+   "tipo": "governance.deployment_level.promoted",
+   "resumen": "Workflow po_follow_up promoted at L3 (max L4): clean_cycles_verified",
+   "cuando": "2026-11-22T13:08:05Z",
+   "objetos": [
+    {
+     "id": "po_follow_up",
+     "type": "workflow"
+    }
+   ],
+   "rol": "ops-director",
+   "firma": "sig-ops-2026-11"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 25,
+   "clase": "alert",
+   "tipo": "governance.deployment_level.demoted",
+   "resumen": "Workflow pricing_rebalance demoted at L1 (max L4): unwind_rate_exceeded",
+   "cuando": "2026-11-22T13:08:10Z",
+   "objetos": [
+    {
+     "id": "pricing_rebalance",
+     "type": "workflow"
+    }
+   ],
+   "rol": "governance-engine",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 26,
+   "clase": "alert",
+   "tipo": "governance.shift_load.throttled",
+   "resumen": "Shift replenishment:day THROTTLED_DIGEST: pending=24, expiry=2500bps, after_hours=1500bps",
+   "cuando": "2026-11-22T13:08:20Z",
+   "objetos": [
+    {
+     "id": "replenishment:day",
+     "type": "shift"
+    }
+   ],
+   "rol": "shift-load-breaker",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 27,
+   "clase": "alert",
+   "tipo": "governance.shift_load.saturated",
+   "resumen": "Shift receiving:night SATURATED_PAUSE: pending=26, expiry=6000bps, after_hours=4000bps",
+   "cuando": "2026-11-22T13:08:40Z",
+   "objetos": [
+    {
+     "id": "receiving:night",
+     "type": "shift"
+    }
+   ],
+   "rol": "shift-load-breaker",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 28,
+   "clase": "signature",
+   "tipo": "governance.intervention_lock.acquired",
+   "resumen": "Intervention lock lk-erp-104 acquired on erp:SKU-104.safety_stock",
+   "cuando": "2026-11-22T13:09:00Z",
+   "objetos": [
+    {
+     "id": "erp:SKU-104",
+     "type": "entity"
+    }
+   ],
+   "rol": "shift-lead",
+   "firma": "sig-lock-erp-104"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 29,
+   "clase": "signature",
+   "tipo": "governance.intervention_lock.acquired",
+   "resumen": "Intervention lock lk-erp-207 acquired on erp:SKU-207.reorder_point",
+   "cuando": "2026-11-22T13:09:10Z",
+   "objetos": [
+    {
+     "id": "erp:SKU-207",
+     "type": "entity"
+    }
+   ],
+   "rol": "inventory-lead",
+   "firma": "sig-lock-erp-207"
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 30,
+   "clase": "alert",
+   "tipo": "governance.intervention_lock.blocked_overwrite",
+   "resumen": "Blocked automated overwrite against active lock lk-erp-104 (floor_stock_discrepancy)",
+   "cuando": "2026-11-22T13:09:30Z",
+   "objetos": [
+    {
+     "id": "erp:SKU-104",
+     "type": "entity"
+    }
+   ],
+   "rol": "governance-engine",
+   "firma": null
+  },
+  {
+   "productor": "kern",
+   "flujo": "operacion",
+   "seq": 31,
+   "clase": "signature",
+   "tipo": "governance.intervention_lock.released",
+   "resumen": "Intervention lock lk-erp-207 released on erp:SKU-207.reorder_point",
+   "cuando": "2026-11-22T13:09:45Z",
+   "objetos": [
+    {
+     "id": "erp:SKU-207",
+     "type": "entity"
+    }
+   ],
+   "rol": "inventory-lead",
+   "firma": "sig-rel-erp-207"
+  },
+  {
+   "productor": "mesa-de-negociacion",
+   "flujo": "negociacion",
+   "seq": 1,
+   "clase": "proposal",
+   "tipo": "negotiation_advisory_prepared",
+   "resumen": "Mesa SKU-MESA-01: AMARILLO_REQUIERE_CAPACIDAD_EXTERNA_CON_COSTO | LICITACION_TCO_MULTI_ATRIBUTO.",
+   "cuando": "2026-11-29T00:00:00Z",
+   "objetos": [
+    {
+     "id": "SKU-MESA-01",
+     "type": "sku"
+    }
+   ],
+   "rol": "comprador",
+   "firma": null
+  },
+  {
+   "productor": "mesa-de-negociacion",
+   "flujo": "negociacion",
+   "seq": 2,
+   "clase": "proposal",
+   "tipo": "negotiation_advisory_prepared",
+   "resumen": "Mesa SKU-MESA-02: VERDE_ABSORBIBLE_INTERNO | ACUERDO_RELACIONAL_MULTI_ISSUE [Costura: P2P_4_SPLIT_ORDERS, P2P_7_PRICE_OVER_AGREEMENT, P2P_9_APPROVAL_LATENCY].",
+   "cuando": "2026-11-29T00:00:00Z",
+   "objetos": [
+    {
+     "id": "SKU-MESA-02",
+     "type": "sku"
+    }
+   ],
+   "rol": "comprador",
+   "firma": null
+  }
+ ],
+ "flota_agentes": [
+  {
+   "agent_id": "doc-quarantine",
+   "productor": "kern",
+   "propuestas": 1,
+   "aceptacion_bps": 0,
+   "override_bps": 0,
+   "rechazo_bps": 10000,
+   "reversion_bps": 0,
+   "tokens": 0,
+   "presupuesto_tokens": 4000,
+   "presupuesto_excedido": false,
+   "latencia_media_ms": 18,
+   "alerta": false
+  },
+  {
+   "agent_id": "mcp-externo",
+   "productor": "kern",
+   "propuestas": 1,
+   "aceptacion_bps": 0,
+   "override_bps": 0,
+   "rechazo_bps": 0,
+   "reversion_bps": 10000,
+   "tokens": 3300,
+   "presupuesto_tokens": 3000,
+   "presupuesto_excedido": true,
+   "latencia_media_ms": 890,
+   "alerta": true
+  },
+  {
+   "agent_id": "scm-agent",
+   "productor": "kern",
+   "propuestas": 2,
+   "aceptacion_bps": 5000,
+   "override_bps": 5000,
+   "rechazo_bps": 0,
+   "reversion_bps": 0,
+   "tokens": 3020,
+   "presupuesto_tokens": 12000,
+   "presupuesto_excedido": false,
+   "latencia_media_ms": 440,
+   "alerta": false
+  }
+ ],
+ "vigilancia_controles": {
+  "irb12_score": 58,
+  "irb12_banda": "guarded_51_70",
+  "canarios_tasa_bps": 300,
+  "canarios_perdidos": 1,
+  "captura_min_bps": 6400,
+  "docs_verificados": 1,
+  "docs_bloqueados": 1,
+  "pausas_cobranza": 1
+ },
+ "limites_gobernanza": {
+  "despliegue": [
+   {
+    "workflow_id": "pricing_rebalance",
+    "productor": "kern",
+    "peldano_actual": 1,
+    "peldano_maximo": 4,
+    "accion": "demoted",
+    "motivo": "unwind_rate_exceeded",
+    "degradaciones": 1,
+    "topes": 0,
+    "promociones": 0,
+    "topado": false,
+    "alerta": true,
+    "cuando": "2026-11-22T13:08:10Z",
+    "rol": "governance-engine"
+   },
+   {
+    "workflow_id": "po_follow_up",
+    "productor": "kern",
+    "peldano_actual": 3,
+    "peldano_maximo": 4,
+    "accion": "promoted",
+    "motivo": "clean_cycles_verified",
+    "degradaciones": 0,
+    "topes": 0,
+    "promociones": 1,
+    "topado": false,
+    "alerta": false,
+    "cuando": "2026-11-22T13:08:05Z",
+    "rol": "ops-director"
+   },
+   {
+    "workflow_id": "replenishment",
+    "productor": "kern",
+    "peldano_actual": 2,
+    "peldano_maximo": 4,
+    "accion": "capped",
+    "motivo": "deployment_level_capped_to_t2",
+    "degradaciones": 0,
+    "topes": 1,
+    "promociones": 0,
+    "topado": true,
+    "alerta": false,
+    "cuando": "2026-11-22T13:08:00Z",
+    "rol": "governance-engine"
+   }
+  ],
+  "turnos": [
+   {
+    "workflow_class": "receiving",
+    "shift_id": "night",
+    "productor": "kern",
+    "estado": "SATURATED_PAUSE",
+    "motivos": [
+     "pending_t2_saturation_threshold",
+     "ttl_expiry_saturation_threshold",
+     "pending_t2_above_budget",
+     "hourly_review_rate_above_budget",
+     "ttl_expiry_rate_above_budget",
+     "after_hours_share_above_budget"
+    ],
+    "cola_pendiente": 26,
+    "revisiones_hora": 28,
+    "vencimientos_bps": 6000,
+    "fuera_horario_bps": 4000,
+    "piso_materialidad_minor": 50000,
+    "alerta": true,
+    "saturado": true,
+    "cuando": "2026-11-22T13:08:40Z"
+   },
+   {
+    "workflow_class": "replenishment",
+    "shift_id": "day",
+    "productor": "kern",
+    "estado": "THROTTLED_DIGEST",
+    "motivos": [
+     "pending_t2_above_budget",
+     "ttl_expiry_rate_above_budget",
+     "after_hours_share_above_budget"
+    ],
+    "cola_pendiente": 24,
+    "revisiones_hora": 26,
+    "vencimientos_bps": 2500,
+    "fuera_horario_bps": 1500,
+    "piso_materialidad_minor": 50000,
+    "alerta": true,
+    "saturado": false,
+    "cuando": "2026-11-22T13:08:20Z"
+   }
+  ],
+  "candados": [
+   {
+    "lock_id": "lk-erp-104",
+    "productor": "kern",
+    "target": "erp",
+    "entity_id": "SKU-104",
+    "campo": "safety_stock",
+    "deber": "assure",
+    "motivo": "floor_stock_discrepancy",
+    "creado_epoch": 1795352940,
+    "vence_epoch": 1795367340,
+    "vence_utc": "2026-11-22T17:09:00Z",
+    "activo": true,
+    "estado": "active",
+    "intentos_bloqueados": 1,
+    "rol": "shift-lead",
+    "alerta": true,
+    "cuando": "2026-11-22T13:09:30Z"
+   },
+   {
+    "lock_id": "lk-erp-207",
+    "productor": "kern",
+    "target": "erp",
+    "entity_id": "SKU-207",
+    "campo": "reorder_point",
+    "deber": "shape",
+    "motivo": "supplier_lead_time_hold",
+    "creado_epoch": 1795352950,
+    "vence_epoch": 1795360150,
+    "vence_utc": "2026-11-22T15:09:10Z",
+    "activo": false,
+    "estado": "released",
+    "intentos_bloqueados": 0,
+    "rol": "inventory-lead",
+    "alerta": false,
+    "cuando": "2026-11-22T13:09:45Z",
+    "liberado_rol": "inventory-lead"
+   }
+  ],
+  "resumen": {
+   "total_eventos": 9,
+   "alertas_activas": 4,
+   "workflows_total": 3,
+   "workflows_degradados": 1,
+   "workflows_topados": 1,
+   "turnos_total": 2,
+   "turnos_frenados": 1,
+   "turnos_saturados": 1,
+   "candados_total": 2,
+   "candados_activos": 1,
+   "candados_liberados": 1,
+   "sobrescrituras_bloqueadas": 1
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "catalogo": {
+  "repo": "esstipi-debug/narvi-eval-moai",
+  "commit": "eval-export",
+  "fecha": "2026-12-22",
+  "archivo": "ARCHITECTURE_MAP.md"
+ },
+ "portada": {
+  "puerta_unica": {
+   "marca": "Narvi",
+   "modulo": "Plataforma"
+  },
+  "capacidades": [
+   {
+    "id": "inventario-caja",
+    "titulo": "Inventario y Caja",
+    "modulos": [
+     "Kern"
+    ]
+   },
+   {
+    "id": "compras-negociacion",
+    "titulo": "Compras y Negociación",
+    "modulos": [
+     "Costura de compras",
+     "Mesa de Negociación"
+    ]
+   },
+   {
+    "id": "talleres-maestranzas",
+    "titulo": "Talleres y Maestranzas",
+    "modulos": [
+     "Narvi Taller"
+    ]
+   },
+   {
+    "id": "adopcion-despliegue",
+    "titulo": "Adopción y Despliegue en Planta",
+    "modulos": [
+     "Mellon",
+     "FDS 2.0"
+    ]
+   }
+  ],
+  "plumbing_oculto": [
+   "Cockpit",
+   "Núcleo común",
+   "Sting"
+  ],
+  "roadmap_spec": [
+   "Narya",
+   "CaE"
+  ],
+  "vertical_aparte": []
+ },
+ "modulos": [
+  {
+   "nombre": "Kern",
+   "estado": "IMPL",
+   "que_hace": "Simula y calcula decisiones de inventario, compra, negociación de compras y caja con matemática determinista, sin LLM, acoplando las ramas sobre un tronco operativo canónico de siete leyes de conservación (src/trunk/, src/negotiation/). Su agente (scm_agent) pregunta y explica: pasa lo que dice la persona a parámetros, enruta decisiones acopladas por Orchestrator.run_coupled y traduce el resultado a palabras.",
+   "modalidad": "desbloqueable",
+   "visibilidad": "privado",
+   "licencia": "propietaria",
+   "repo": "esstipi-debug/kern",
+   "empaquetado": "capacidad: inventario-caja"
+  },
+  {
+   "nombre": "Mellon",
+   "estado": "IMPL",
+   "que_hace": "Doctrina de adopción en planta y kit de campo, con sondas en código. Ithildin (src/fdekit/ithildin/) es su protección determinista y su safe-staging. Fija requisitos para el cockpit y el modelo. No aporta código al chat, que es de Kern.",
+   "modalidad": "abierto",
+   "visibilidad": "público",
+   "licencia": "MIT",
+   "repo": "esstipi-debug/mellon",
+   "empaquetado": "capacidad: adopcion-despliegue"
+  },
+  {
+   "nombre": "Cockpit",
+   "estado": "IMPL",
+   "que_hace": "La página donde la persona compara, elige y firma (/cockpit). No calcula: cada número sale del motor de Kern.",
+   "modalidad": "viene con Kern",
+   "visibilidad": "privado",
+   "licencia": "propietaria",
+   "repo": "esstipi-debug/kern",
+   "empaquetado": "plumbing_oculto"
+  },
+  {
+   "nombre": "Núcleo común",
+   "estado": "IMPL",
+   "que_hace": "Aprobación firmada, escritura con marcha atrás, acceso y registro de herramientas, para cualquier producto (blueprint l.22).",
+   "modalidad": "viene con Kern",
+   "visibilidad": "privado",
+   "licencia": "propietaria",
+   "repo": "esstipi-debug/kern",
+   "empaquetado": "plumbing_oculto"
+  },
+  {
+   "nombre": "Narya",
+   "estado": "SPEC",
+   "que_hace": "El Andon de piso del libro (§8.7-8.8): convoca primero al supervisor, con crédito compartido por turno y sin puntaje individual.",
+   "modalidad": "abierto",
+   "visibilidad": "público",
+   "licencia": "MIT",
+   "repo": "esstipi-debug/mellon",
+   "empaquetado": "roadmap_spec"
+  },
+  {
+   "nombre": "CaE",
+   "estado": "SPEC",
+   "que_hace": "Compliance-as-Exhaust arma la evidencia de ISO 9001 con lo que ya pasa. Lee los cambios del WMS y del ERP sin escribirles, y recibe audios y fotos por WhatsApp. Usa tres agentes que solo proponen y guarda todo en un registro de solo agregar, con hash.",
+   "modalidad": "desbloqueable",
+   "visibilidad": "—",
+   "licencia": "ninguna",
+   "repo": "ninguno",
+   "empaquetado": "roadmap_spec"
+  },
+  {
+   "nombre": "Costura de compras",
+   "estado": "IMPL",
+   "que_hace": "Se pone delante del ERP en el flujo de compras: cola con firma con nombre, reserva contra la orden de compra y conciliación con el libro mayor. Trae conectores a NetSuite, Business Central, Xero y QuickBooks Online, que leen exports sin red (Nivel 0) y escriben por API (Nivel 1).",
+   "modalidad": "desbloqueable",
+   "visibilidad": "privado",
+   "licencia": "ninguna",
+   "repo": "esstipi-debug/narvi",
+   "empaquetado": "capacidad: compras-negociacion"
+  },
+  {
+   "nombre": "Mesa de Negociación",
+   "estado": "IMPL_PARCIAL",
+   "que_hace": "Prepara la mesa de negociación de compras con marco teórico ejecutable (NegotiationFrameworkBrief: Kraljic/Hold-Up, contratos Cachon, MILP TCO multi-atributo, Nash/Shapley, PR-1 y filtro antitrust), calcula el techo de absorción física y financiera de la empresa y entrega un aviso enfático con costos explícitos (OutOfMarginAdvisory) cuando una negociación excede los márgenes internos y exige palancas externas (bodega 3PL, doble flete, manipuleo, seguro, puente financiero, horas extra o entregas escalonadas), bajo aislamiento de bóveda privada (Data Fencing), frontera humana T15 y sobres event-envelope/1.",
+   "modalidad": "desbloqueable",
+   "visibilidad": "privado",
+   "licencia": "ninguna",
+   "repo": "esstipi-debug/narvi",
+   "empaquetado": "capacidad: compras-negociacion"
+  },
+  {
+   "nombre": "Sting",
+   "estado": "IMPL_PARCIAL",
+   "que_hace": "Detecta la fricción mal puesta y dónde estar alerta, antes del go-live y en el hypercare. Mide por clase de transacción y por turno, nunca por persona.",
+   "modalidad": "viene con Kern",
+   "visibilidad": "privado",
+   "licencia": "propietaria",
+   "repo": "esstipi-debug/kern",
+   "empaquetado": "plumbing_oculto"
+  },
+  {
+   "nombre": "FDS 2.0",
+   "estado": "SPEC",
+   "que_hace": "Es el servicio de despliegue: metodología de consultoría humana, no código. Entra por la auditoría de campo, o por el diagnóstico de Nivel 0 con un socio en Chile y LatAm. Cada auditoría incluye el control a 90 días, y la continuidad Día-2 acompaña a quien quiere seguir.",
+   "modalidad": "desbloqueable",
+   "visibilidad": "—",
+   "licencia": "—",
+   "repo": "ninguno",
+   "empaquetado": "capacidad: adopcion-despliegue"
+  },
+  {
+   "nombre": "Plataforma",
+   "estado": "EN_CURSO",
+   "que_hace": "Es la pantalla de Narvi: por ella la persona llega a los módulos, ve qué decisión espera firma y con qué evidencia, y cruza lo que trae cada uno. Su chat escrito y de voz, Gobernanza, sugiere, alerta y maneja la pantalla: abre y mueve pestañas y ventanas, busca y cruza. Su pestaña Ensayo muestra pedidos de otras áreas que contesta Kern: marketing pide una promo y compras quiere comprar de más. No calcula ni firma: cada número sale del módulo que lo trae, y la firma va en el Cockpit.",
+   "modalidad": "base",
+   "visibilidad": "privado",
+   "licencia": "ninguna",
+   "repo": "esstipi-debug/narvi-plataforma",
+   "empaquetado": "puerta_unica"
+  },
+  {
+   "nombre": "Narvi Taller",
+   "estado": "IMPL",
+   "que_hace": "Núcleo determinista para talleres industriales y maestranzas: física de colas 2D-CODP, contención MRO, liberación completa o por fases y reconciliación contable MECE (F5->F1->F2->F3->F4 a delta 0.00 en libro mayor). Audita exports Nivel 0 CSV/ZIP (esquemas MRO de 13 columnas y 4TU Levy de 14 columnas) con abstención fail-closed, separación de funciones para IA y compuertas duras KC1-KC5, sin conectarse a la red del cliente.",
+   "modalidad": "por decidir",
+   "visibilidad": "privado",
+   "licencia": "ninguna",
+   "repo": "esstipi-debug/narvi",
+   "empaquetado": "capacidad: talleres-maestranzas"
+  }
+ ]
+}

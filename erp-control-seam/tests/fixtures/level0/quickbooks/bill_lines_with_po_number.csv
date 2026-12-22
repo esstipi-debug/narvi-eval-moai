@@ -1,0 +1,4 @@
+Create Date,Date,Num,Vendor,Product/Service,Qty,Rate,Amount,Currency,P.O. Number
+11/10/2026 09:14:33 AM,11/10/2026,INV-1001,Acme Supply Co,Widget A,10,10.00,100.00,USD,1001
+11/11/2026 10:30:00 AM,11/11/2026,INV1002,Acme Supply Co,Widget B,5,21.00,105.00,USD,1002
+11/14/2026 09:00:00 AM,11/14/2026,INV-2002,Brightline Parts LLC,Widget A,2,10.00,20.00,USD,9999

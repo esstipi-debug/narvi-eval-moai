@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Narvi · Plataforma (prototipo)</title>
+<link rel="icon" href="data:,">
+<!--
+  ARCHIVO GENERADO: no editar a mano. Sale de fuentes/ y de corrida.json con `python armar.py`.
+  PROTOTIPO, no producto. Un solo archivo: con doble clic es una foto y no llama a ningún sitio.
+  Servido por `python servir.py`, le pide corridas nuevas a Kern en la misma dirección (/api/).
+
+  Es la plataforma de Narvi: por acá se llega a sus módulos. Hoy trae datos un solo módulo, el de
+  inventario y compra (Kern), con una corrida real (`python congelar_corrida.py`) sobre un mundo
+  SIMULADO con semilla: demanda, stock, pedidos, proveedores y plazos. No es la operación de ninguna
+  empresa. La pestaña Ensayo muestra dos pedidos de otras áreas contestados por Kern. Los demás
+  módulos aparecen con lo que dice el catálogo de Narvi (`python leer_catalogo.py`). Gobernanza
+  responde con un guion de órdenes; si el servidor tiene la llave, Claude lee la corrida cuando el
+  guion no entiende (`cerebro.py`). No calcula ni firma.
+
+  Piezas de 21st.dev, pasadas de React a JS sin framework:
+    - Glass Dashboard, de automateflows: marco de vidrio, barra superior y muelle de vistas (la paleta es el azul tinta de Narvi)
+    - Thinking Pill, de Louis Studios (https://studios.lou15.com)
+    - ASCII Voice Orb, de fransederr: reemplazado el 2026-11-22 por una esfera (fuentes/esfera.js); queda en el historial de git
+    - composición en bento (fitness-bento-grid)
+  Hechos desde la descripción pública de la pieza, sin su código: el gráfico de pico (Peak Chart, de
+  Louis Studios) y la vista Plataforma (Tech Stack Bento, de themeocean).
+-->
+<style>
+/*@@ESTILOS@@*/
+</style>
+</head>
+<body>
+<div class="gd" id="gd" data-apoyo="cerrado">
+  <div class="gd-bg" aria-hidden="true">
+    <i class="luz l1"></i><i class="luz l2"></i><i class="luz l3"></i><i class="luz l4"></i>
+    <i class="haz h1"></i><i class="haz h2"></i>
+    <i class="punto p1"></i><i class="punto p2"></i><i class="punto p3"></i><i class="punto p4"></i><i class="punto p5"></i>
+    <span class="grano"></span>
+  </div>
+  <a class="skip" href="#stage">Ir al contenido principal</a>
+
+  <div class="gd-shell">
+    <header class="gd-top vidrio">
+      <div class="gd-brand">
+        <span class="gd-mark" aria-hidden="true">N</span>
+        <span><b>NARVI</b><small>Plataforma</small></span>
+      </div>
+      <div class="gd-top-r">
+        <button class="gd-sello" type="button" id="btn-proc" title="De dónde sale cada número de esta pantalla">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 10-4.1-1.7-7-5.6-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+          <span id="sello-t">Corrida congelada</span>
+        </button>
+        <button class="gd-icon" type="button" id="btn-vivo" hidden aria-label="Correr Kern de nuevo" title="Correr Kern de nuevo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+          <i class="gd-dot" id="vivo-n" hidden></i>
+        </button>
+        <div class="gd-menu">
+          <button class="gd-icon" type="button" id="btn-estilo" aria-haspopup="menu" aria-expanded="false" aria-controls="estilos" aria-label="Cambiar el estilo de vidrio" title="Estilo de vidrio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-1.2-.9-1.6-.9-2.7 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z"/><circle cx="7.6" cy="11.5" r="1"/><circle cx="10.5" cy="7.6" r="1"/><circle cx="15" cy="8" r="1"/></svg>
+          </button>
+          <div class="pop vidrio" id="estilos" role="menu" aria-label="Estilo de vidrio" hidden></div>
+        </div>
+        <button class="gd-icon" type="button" id="btn-avisos" aria-label="Repetir el aviso de las alertas nuevas de la semana" title="Alertas nuevas de la semana">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <i class="gd-dot" id="avisos-n" hidden></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="gd-main">
+      <main class="gd-stage vidrio" id="stage" tabindex="-1">
+        <div class="gd-head">
+          <div>
+            <h1 id="v-titulo">Centro de decisiones</h1>
+            <p id="v-sub"></p>
+          </div>
+          <div class="gd-controles">
+            <button class="gd-btn gd-btn--s" type="button" id="btn-retraso" aria-pressed="false" title="Muestra qué tan viejo es el dato detrás de cada tarjeta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>
+              <span>Capa de retraso</span>
+            </button>
+            <div class="gd-period" role="group" aria-label="Semanas que muestran las series" id="periodo"></div>
+          </div>
+        </div>
+        <div class="gd-view" id="vista"></div>
+      </main>
+      <div class="vt-capa" id="ventanas"></div>
+      <nav class="gd-dock vidrio" aria-label="Pestañas" id="dock"></nav>
+    </div>
+
+    <aside class="gd-gov vidrio" id="chat" aria-label="Narvi Gobernanza, apoyo secundario y simulación en rama aislada">
+      <div class="rama-barra" id="rama-barra">
+        <div class="rama-meta">
+          <span class="rama-tag" id="rama-estado">Rama base</span>
+          <span class="rama-foco" id="rama-foco">Anclado a la excepción activa</span>
+        </div>
+        <div class="rama-acciones">
+          <button class="gd-btn gd-btn--s" type="button" id="btn-nueva-rama">Nueva rama</button>
+          <button class="gd-btn gd-btn--s" type="button" id="btn-volver-base" hidden>Volver a base</button>
+          <button class="gd-icon vt-x" type="button" id="btn-cerrar-apoyo" aria-label="Cerrar panel de consulta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Cabecera compacta: la esfera a la izquierda, en dos filas; la píldora (dice el estado y sirve para
+           hablar) y la voz arriba; la ayuda abajo. El chat se queda con el resto. -->
+      <header class="gov-head">
+        <div class="orb" id="orb" aria-hidden="true"></div>
+        <h2 class="sr-only">Gobernanza</h2>
+        <button class="pill" type="button" id="pill" aria-pressed="false"></button>
+        <button class="gd-btn gd-btn--s" type="button" id="btn-voz" aria-pressed="false">Voz: no</button>
+        <p class="hint" id="hint" aria-live="polite"></p>
+      </header>
+      <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversación con Gobernanza" tabindex="0"></div>
+      <div class="quick" id="quick" role="group" aria-label="Preguntas rápidas"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="q" type="text" placeholder="Preguntale a Gobernanza…" aria-label="Mensaje para Gobernanza" enterkeyhint="send">
+        <button class="gd-icon" type="button" id="mic" aria-label="Dictar con el micrófono" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+        </button>
+        <button class="gd-icon gd-icon--pri" type="submit" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="fine" title="Responde y maneja la pantalla con un guion de órdenes, sin modelo de lenguaje. Sugiere, alerta, abre y cruza; no firma ni escribe en el ERP.">Guion de órdenes, sin modelo de lenguaje · no firma ni escribe en el ERP</p>
+    </aside>
+    <button class="gd-ask gd-ask--fab vidrio" type="button" id="ask" aria-controls="chat" aria-expanded="false" title="Abrir o cerrar panel secundario de consulta y simulación">
+      <span class="gd-miniorb" aria-hidden="true"></span>
+      <span class="gd-ask-t">Consulta y simulación</span>
+      <span class="gd-ask-b" id="ask-b" hidden></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+</div>
+<script type="application/json" id="datos">/*@@DATOS@@*/</script>
+/*@@GUIONES@@*/
+</body>
+</html>

@@ -1,0 +1,9 @@
+Internal ID,Document Number,Date,Name: Internal ID,Item: Internal ID,Quantity,Item Rate,Amount,Currency,Location,Status
+101,PO-1001,11/02/2026,501,901,10,10.00,100.00,USD,DC-1,Pending Receipt
+102,PO-1002,11/03/2026,501,902,5,20.00,100.00,USD,DC-1,Pending Receipt
+103,PO-1003,11/05/2026,502,901,400,10.00,"4,000.00",USD,DC-1,Pending Receipt
+104,PO-1004,11/08/2026,502,901,400,10.00,"4,000.00",USD,DC-1,Pending Receipt
+105,PO-1005,11/12/2026,502,901,400,10.00,"4,000.00",USD,DC-1,Pending Receipt
+106,PO-1006,11/12/2026,503,901,1,10.00,10.00,USD,DC-1,Pending Receipt
+106,PO-1006,11/12/2026,503,902,1,20.00,20.00,AUD,DC-1,Pending Receipt
+107,PO-1007,10/15/2026,501,901,1,10.00,10.00,USD,DC-1,Fully Billed

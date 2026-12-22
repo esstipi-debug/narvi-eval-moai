@@ -1,0 +1,73 @@
+"""Producto desbloqueable ``Mesa de Negociación`` en Narvi (fuera de Kern)."""
+
+from .advisory import evaluate_out_of_margin_advisory
+from .bridge import (
+    enrich_with_costura_p2p_findings,
+    from_costura_p2p_findings,
+    from_kern_trunk_demo_report,
+    prepare_mesa_advisory,
+)
+from .contracts import (
+    AbsorptionEnvelopeInput,
+    AdvisoryBand,
+    CosturaP2PFinding,
+    CounterfactualOption,
+    ExternalCapacityRates,
+    ExternalCostLineItem,
+    FrameworkPillar,
+    InternalAbsorptionCeiling,
+    MesaAdvisoryPackage,
+    NegotiationFrameworkBrief,
+    OutOfMarginAdvisory,
+    PrivateVaultLeakError,
+    assert_no_private_leak,
+    decimal_to_e6,
+    e6_to_decimal,
+    fmt_usd_e6,
+)
+from .eventos import (
+    CONTRATO,
+    FLUJO,
+    GENESIS,
+    PRODUCTOR,
+    build_advisory_envelope,
+    build_advisory_stream,
+    emit_sample_mesa_stream,
+    verify_envelope_chain,
+    write_envelopes_jsonl,
+)
+from .framework import build_negotiation_framework
+
+__all__ = [
+    "CONTRATO",
+    "FLUJO",
+    "GENESIS",
+    "PRODUCTOR",
+    "AbsorptionEnvelopeInput",
+    "AdvisoryBand",
+    "CosturaP2PFinding",
+    "CounterfactualOption",
+    "ExternalCapacityRates",
+    "ExternalCostLineItem",
+    "FrameworkPillar",
+    "InternalAbsorptionCeiling",
+    "MesaAdvisoryPackage",
+    "NegotiationFrameworkBrief",
+    "OutOfMarginAdvisory",
+    "PrivateVaultLeakError",
+    "assert_no_private_leak",
+    "build_advisory_envelope",
+    "build_advisory_stream",
+    "build_negotiation_framework",
+    "decimal_to_e6",
+    "e6_to_decimal",
+    "emit_sample_mesa_stream",
+    "enrich_with_costura_p2p_findings",
+    "evaluate_out_of_margin_advisory",
+    "fmt_usd_e6",
+    "from_costura_p2p_findings",
+    "from_kern_trunk_demo_report",
+    "prepare_mesa_advisory",
+    "verify_envelope_chain",
+    "write_envelopes_jsonl",
+]

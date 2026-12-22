@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+# corridas que hace servir.py en este equipo: no se versionan
+.vivo/
+.venv/
+# local env files (never committed)
+.env*
+# la demo para claude.ai (python armar.py --publicar): sale de las fuentes
+publicada.html

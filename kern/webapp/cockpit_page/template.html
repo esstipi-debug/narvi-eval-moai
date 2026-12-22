@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Narvi · Decision Cockpit</title>
+<link rel="icon" href="data:,">
+<!-- Archivo armado por scripts/build_cockpit_page.py desde webapp/cockpit_page/. No editar a mano. -->
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido principal</a>
+<header class="top">
+  <div class="top-inner">
+    <h1 class="brand"><span class="brand-mark">NARVI</span><span class="brand-sub">Decision Cockpit · Nivel 1</span></h1>
+    <nav aria-label="Pasos del flujo"><ol class="steps" id="steps"></ol></nav>
+    <div class="seal" id="seal" role="status"><span class="dot"></span><span>Conectando</span></div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div id="banner"></div>
+  <div id="view"><p class="soft">Cargando el cockpit.</p></div>
+  <noscript><p class="msg alert">Esta consola necesita JavaScript para leer la planilla y mostrar el plan.</p></noscript>
+</main>
+<div id="apoyo-root" data-apoyo="cerrado">
+  <button type="button" id="apoyo-toggle" class="btn apoyo-pill" aria-expanded="false" aria-controls="apoyo-drawer">Consulta y simulación</button>
+  <aside id="apoyo-drawer" class="panel apoyo-drawer" aria-labelledby="apoyo-title" hidden></aside>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script id="narvi-snapshot" type="application/json">__SNAPSHOT__</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

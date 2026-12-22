@@ -1,0 +1,481 @@
+{
+  "schema_version": "guardrail_policy/1.0",
+  "policy_id": "pre-commercial-playbook-v1",
+  "policy_version": "1.0.0",
+  "allow_ungoverned": false,
+  "default_deny": true,
+  "source_theses": [
+    "T19",
+    "T22",
+    "T23"
+  ],
+  "contracts": {
+    "pre_commercial_playbook": {
+      "tool": "pre_commercial_playbook",
+      "risk_tier": "REVERSIBLE_DRAFT",
+      "params": [
+        {
+          "name": "data_path",
+          "expected_type": "str",
+          "required": true,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "stock_path",
+          "expected_type": "str",
+          "required": true,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "own_prices_path",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "competitor_offers_path",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "campaign_calendar_path",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "presale_queries_path",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "markets_dir",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "state_client_id",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "state_path",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "order_id_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "order_date_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "product_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "qty_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "unit_cost_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "sale_price_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "segment_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "category_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "returns_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "freight_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "overhead_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "stock_date_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "stock_product_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "on_hand_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "lead_time_col",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "market",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": ["au", "br", "ca", "cl", "co", "eu", "mx", "uk", "us"],
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "as_of",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "lang",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": ["es", "en"],
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "cycle_id",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "meli_demo",
+          "expected_type": "bool",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "min_margin_pct",
+          "expected_type": ["int", "float"],
+          "required": false,
+          "min_value": 0.0,
+          "max_value": 0.999999,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "push_window_days",
+          "expected_type": ["int", "float"],
+          "required": false,
+          "min_value": 1.0,
+          "max_value": 180.0,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "season_horizon_days",
+          "expected_type": ["int", "float"],
+          "required": false,
+          "min_value": 1.0,
+          "max_value": 365.0,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "site_id",
+          "expected_type": "str",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "manufacturing_days",
+          "expected_type": "int",
+          "required": false,
+          "min_value": 1,
+          "max_value": 365,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "service_level",
+          "expected_type": ["int", "float"],
+          "required": false,
+          "min_value": 1e-6,
+          "max_value": 0.999999,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "holding_rate",
+          "expected_type": ["int", "float"],
+          "required": false,
+          "min_value": 0.0,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "order_cost",
+          "expected_type": ["int", "float"],
+          "required": false,
+          "min_value": 0.0,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "lead_time_days",
+          "expected_type": ["int", "float"],
+          "required": false,
+          "min_value": 0.0,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "objection_thresholds",
+          "expected_type": "dict",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        },
+        {
+          "name": "delivery_promise_days",
+          "expected_type": "dict",
+          "required": false,
+          "min_value": null,
+          "max_value": null,
+          "allowed_values": null,
+          "allow_untrusted_ai": false,
+          "sensitive": false,
+          "source_theses": ["T22"]
+        }
+      ],
+      "required_episode_keys": [
+        "client_opt_in",
+        "explicit_user_request"
+      ],
+      "forbidden_episode_states": [
+        "PRE_COMMERCIAL_DISABLED",
+        "ANONYMOUS_PUBLIC"
+      ],
+      "max_taint": "VERIFIED_STRUCTURED",
+      "max_exposure_minor": null,
+      "requires_approval": false,
+      "requires_plane_b_ledger": false,
+      "requires_verification_anchor": false,
+      "allow_unknown_params": false,
+      "description": "Opt-in Level-0 Pre-Commercial Playbook: always OFF unless both client_profile.pre_commercial_enabled and an explicit user request + pre_commercial:run capability are present.",
+      "source_theses": [
+        "T19",
+        "T22",
+        "T23"
+      ]
+    }
+  },
+  "charter": null
+}

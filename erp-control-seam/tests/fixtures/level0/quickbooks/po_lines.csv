@@ -1,0 +1,9 @@
+Date,Num,Vendor,Product/Service,Qty,Rate,Amount,Currency,Location
+11/02/2026,1001,Acme Supply Co,Widget A,10,10.00,100.00,USD,Main DC
+11/03/2026,1002,Acme Supply Co,Widget B,5,20.00,100.00,USD,Main DC
+11/05/2026,1003,Brightline Parts LLC,Widget A,400,10.00,"4,000.00",USD,Main DC
+11/08/2026,1004,Brightline Parts LLC,Widget A,400,10.00,"4,000.00",USD,Main DC
+11/12/2026,1005,Brightline Parts LLC,Widget A,400,10.00,"4,000.00",USD,Main DC
+11/12/2026,1006,Corner Hardware,Widget A,1,10.00,10.00,USD,Main DC
+11/12/2026,1006,Corner Hardware,Widget B,1,20.00,20.00,CAD,Main DC
+10/15/2026,1007,Acme Supply Co,Widget A,1,10.00,10.00,USD,Main DC

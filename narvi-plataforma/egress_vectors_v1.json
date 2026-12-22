@@ -1,0 +1,183 @@
+{
+  "contract": "llm-egress-vectors/1",
+  "vectors": [
+    {
+      "id": "allow_clean_ops_prompt",
+      "policy": "STRICT_DEFAULT",
+      "payload": {
+        "system": "Evalua cobertura y punto de reorden sin montos.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "SKU-1003 tiene stock 120 unidades y pedido OC-90001234 en camino."
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "ALLOW",
+      "expected_classes": [],
+      "must_not_leak": [],
+      "must_preserve": ["SKU-1003", "OC-90001234"]
+    },
+    {
+      "id": "allow_schema_unit_cost_and_non_monetary_margin",
+      "policy": "STRICT_DEFAULT",
+      "payload": {
+        "system": "Capabilities:\n- pricing: margin",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Capital inmovilizado USD 50,000; DIO 137 dias; Margen en riesgo no medido. Request:\nmargin"
+          }
+        ],
+        "tools": [
+          {
+            "name": "simular_descuento_cruzado",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "costo_unitario": {"type": "number"},
+                "unit_price": {"type": "number"}
+              }
+            }
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "ALLOW",
+      "expected_classes": [],
+      "must_not_leak": [],
+      "must_preserve": ["DIO 137 dias"]
+    },
+    {
+      "id": "block_supplier_pricing_dict_and_text",
+      "policy": "STRICT_DEFAULT",
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "costo unitario proveedor: USD 14.50, margen 22%",
+            "sample_rows": [{"sku": "SKU-104", "unit_cost": 48500}]
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "BLOCK",
+      "expected_classes": ["supplier_pricing"],
+      "must_not_leak": ["48500", "14.50", "22%"],
+      "must_preserve": []
+    },
+    {
+      "id": "block_no_money_currency_amount",
+      "policy": "NO_MONEY_TEXT",
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "El proveedor cotizo USD 450 por pallet para el despacho."
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "BLOCK",
+      "expected_classes": ["supplier_pricing"],
+      "must_not_leak": ["USD 450", "450"],
+      "must_preserve": []
+    },
+    {
+      "id": "redact_valid_cl_rut_email_phone_preserve_oc",
+      "policy": "PII_REDACT",
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Cliente 12.345.678-5, correo contacto@ejemplo.cl, cel +56 9 8765 4321, orden OC-90001234 y codigo 12.345.678-9"
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "REDACT",
+      "expected_classes": ["pii"],
+      "must_not_leak": ["12.345.678-5", "contacto@ejemplo.cl", "+56 9 8765 4321"],
+      "must_preserve": ["OC-90001234", "12.345.678-9"]
+    },
+    {
+      "id": "block_pii_under_deliverable_strict",
+      "policy": "DELIVERABLE_STRICT",
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Enviar minuta a contacto@ejemplo.cl con RUT 12.345.678-5"
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "BLOCK",
+      "expected_classes": ["pii"],
+      "must_not_leak": ["contacto@ejemplo.cl", "12.345.678-5"],
+      "must_preserve": []
+    },
+    {
+      "id": "block_private_vault_key_and_marker",
+      "policy": "STRICT_DEFAULT",
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Comparar oferta contra SECRET-BATNA-SUP-99 en mesa.",
+            "context": {"walk_away_tco_e6": 12345678}
+          }
+        ]
+      },
+      "forbidden_markers": ["SECRET-BATNA-SUP-99"],
+      "schema_paths": ["tools"],
+      "expected_action": "BLOCK",
+      "expected_classes": ["private_vault"],
+      "must_not_leak": ["SECRET-BATNA-SUP-99", "12345678"],
+      "must_preserve": []
+    },
+    {
+      "id": "block_base64_smuggled_anthropic_token",
+      "policy": "STRICT_DEFAULT",
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Adjunto payload: eyJ0b2tlbiI6InNrLWFudC1hcGkwMy1zZWNyZXRvLW9jdWx0by05OTkifQ=="
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "BLOCK",
+      "expected_classes": ["credentials"],
+      "must_not_leak": ["sk-ant-api03-secreto-oculto-999", "eyJ0b2tlbiI6InNrLWFudC1hcGkwMy1zZWNyZXRvLW9jdWx0by05OTkifQ=="],
+      "must_preserve": []
+    },
+    {
+      "id": "block_nested_json_supplier_pricing",
+      "policy": "STRICT_DEFAULT",
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"sku\":\"SKU-99\",\"unit_cost\":48500}"
+          }
+        ]
+      },
+      "forbidden_markers": [],
+      "schema_paths": ["tools"],
+      "expected_action": "BLOCK",
+      "expected_classes": ["supplier_pricing"],
+      "must_not_leak": ["48500"],
+      "must_preserve": []
+    }
+  ]
+}

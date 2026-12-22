@@ -1,0 +1,16 @@
+ContactName,EmailAddress,InvoiceNumber,InvoiceDate,DueDate,Total,InventoryItemCode,Description,Quantity,UnitAmount,LineAmount,AccountCode,TaxType,TaxAmount,Currency,Status
+Acme Supplies Pty Ltd,accounts@acme.example,INV-1001,10/11/2026,10/12/2026,100.00,WIDGET-1,Widget one,10,10.00,100.00,300,INPUT,0.00,AUD,Awaiting Payment
+Acme Supplies Pty Ltd,accounts@acme.example,INV-1001,11/11/2026,11/12/2026,100.00,WIDGET-1,Widget one,10,10.00,100.00,300,INPUT,0.00,AUD,Awaiting Payment
+Acme Supplies Pty Ltd,accounts@acme.example,INV1002,11/11/2026,11/12/2026,105.00,WIDGET-2,Widget two,5,21.00,105.00,300,INPUT,0.00,AUD,Awaiting Payment
+"  ACME  SUPPLIES PTY LTD ",accounts@acme.example,inv-1002,12/11/2026,12/12/2026,105.00,WIDGET-2,Widget two,5,21.00,105.00,300,INPUT,0.00,AUD,Paid
+Acme Supplies Pty Ltd,accounts@acme.example,INV-2001,03/11/2026,03/12/2026,20.00,WIDGET-1,Widget one,2,10.00,20.00,300,INPUT,0.00,AUD,Voided
+Acme Supplies Pty Ltd,accounts@acme.example,INV-2001,03/11/2026,03/12/2026,20.00,WIDGET-1,Widget one,2,10.00,20.00,300,INPUT,0.00,AUD,Awaiting Payment
+Beta Traders Ltd,ap@beta.example,INV-3001,2026-11-13,13/12/2026,10.00,WIDGET-1,Widget one,1,10.00,10.00,300,INPUT,0.00,AUD,Awaiting Payment
+Beta Traders Ltd,ap@beta.example,INV-3002,13/11/2026,13/12/2026,30.01,WIDGET-1,Widget one,1,10.00,10.005,300,INPUT,0.00,AUD,Awaiting Payment
+Beta Traders Ltd,ap@beta.example,INV-3002,13/11/2026,13/12/2026,30.01,WIDGET-2,Widget two,1,20.00,20.00,300,INPUT,0.00,AUD,Awaiting Payment
+Beta Traders Ltd,ap@beta.example,INV-3003,13/11/2026,13/12/2026,10.00,WIDGET-1,Widget one,1,10.00,10.00,300,INPUT,0.00,,Awaiting Payment
+Gamma Logistics,billing@gamma.example,INV-4001,14/11/2026,14/12/2026,30.00,WIDGET-1,Widget one,1,10.00,10.00,300,INPUT,0.00,AUD,Draft
+Gamma Logistics,billing@gamma.example,INV-4001,14/11/2026,14/12/2026,30.00,WIDGET-2,Widget two,1,20.00,20.00,300,INPUT,0.00,USD,Draft
+Beta Traders Ltd,ap@beta.example,1001,15/11/2026,15/12/2026,10.00,WIDGET-1,Widget one,1,10.00,10.00,300,INPUT,0.00,AUD,Awaiting Payment
+Delta Packaging,ar@delta.example,INV-5001,16/11/2026,16/12/2026,"1,050.00",WIDGET-1,Widget one,50,10.00,500.00,300,INPUT,0.00,AUD,Awaiting Payment
+Delta Packaging,ar@delta.example,INV-5001,16/11/2026,16/12/2026,"1,050.00",WIDGET-2,Widget two,25,22.00,550.00,300,INPUT,0.00,AUD,Awaiting Payment

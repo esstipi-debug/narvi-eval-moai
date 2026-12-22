@@ -1,0 +1,20 @@
+United Nations Statistics Division (UNSD) — UN Comtrade Reference Classification (HS.json)
+========================================================================================
+
+Source URL: https://comtradeapi.un.org/files/v1/app/reference/HS.json
+Retrieved (HTTP Date): Wed, 09 Dec 2026 19:09:50 GMT
+SHA-256: be126fb18bf0b3f34e84872414606847c09b6935b11185946ccb3cc1e6d2b98b
+Total records: 8262 (6-digit HS6 subheadings: 6897)
+
+Attribution & Scope Notice
+--------------------------
+This file is a pinned offline copy of the public UN Comtrade Harmonized System (HS)
+reference code table distributed by the United Nations Statistics Division (UNSD).
+
+- Use in Narvi: deterministic offline prefix validation of 6-digit international HS codes
+  (zero runtime network calls; zero third-party binary dependencies).
+- Legal boundary: this table covers international 6-digit HS codes only. National 8-to-12
+  digit tariff lines (e.g., Chilean Arancel Aduanero / DIN) and applied duty rates are NOT
+  included and remain gated behind licensed customs brokers (`BrokerHandoff`).
+- Scheduled refresh: review annually and replace upon entry into force of WCO HS 2028
+  (2028-01-01, 299 amendment sets).
