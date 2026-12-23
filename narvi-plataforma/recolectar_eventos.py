@@ -96,14 +96,17 @@ def _entorno_aislado(pythonpath: Sequence[Path], extra: Mapping[str, str] | None
 def _git_status(repo: Path) -> str | None:
     if not (repo / ".git").exists():
         return None
-    r = subprocess.run(
-        ["git", "-C", str(repo), "status", "--porcelain"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=True,
-    )
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(repo), "status", "--porcelain"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
     return r.stdout
 
 

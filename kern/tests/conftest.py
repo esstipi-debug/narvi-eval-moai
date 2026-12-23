@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -33,6 +34,53 @@ if _hypothesis_settings is not None:
 _TESTS_DIR = Path(__file__).resolve().parent
 if str(_TESTS_DIR) not in sys.path:
     sys.path.insert(0, str(_TESTS_DIR))
+
+_STATE_ENV_SUBDIRS: tuple[tuple[str, str], ...] = (
+    ("LINCHPIN_LEADS_DIR", "leads"),
+    ("LINCHPIN_LEAD_REPORTS_DIR", "lead_reports"),
+    ("LINCHPIN_PRICING_LEDGER_PATH", "pricing_ledger"),
+    ("LINCHPIN_SKU_MAP_PATH", "sku_map"),
+)
+
+
+def pytest_configure(config) -> None:
+    """Aisla desde antes de la recoleccion las rutas ligadas al importar modulos."""
+    raiz = tempfile.TemporaryDirectory(prefix="kern-pytest-state-", ignore_cleanup_errors=True)
+    previos = {nombre: os.environ.get(nombre) for nombre, _ in _STATE_ENV_SUBDIRS}
+    for nombre, sub in _STATE_ENV_SUBDIRS:
+        destino = Path(raiz.name) / sub
+        destino.mkdir(parents=True, exist_ok=True)
+        os.environ[nombre] = str(destino)
+    config._kern_isolated_state_tmp = raiz
+    config._kern_isolated_state_prev_env = previos
+
+
+def pytest_unconfigure(config) -> None:
+    ledger_mod = sys.modules.get("src.pricing_intel.ledger")
+    if ledger_mod is not None and getattr(ledger_mod, "_default_ledger", None) is not None:
+        try:
+            ledger_mod._default_ledger.close()
+        except Exception:
+            pass
+        ledger_mod._default_ledger = None
+
+    sku_map_mod = sys.modules.get("src.pricing_intel.match.sku_map")
+    if sku_map_mod is not None and getattr(sku_map_mod, "_default_sku_map", None) is not None:
+        try:
+            sku_map_mod._default_sku_map.close()
+        except Exception:
+            pass
+        sku_map_mod._default_sku_map = None
+
+    previos = getattr(config, "_kern_isolated_state_prev_env", None)
+    if previos is not None:
+        for nombre, valor in previos.items():
+            os.environ.pop(nombre, None)
+            if valor is not None:
+                os.environ[nombre] = valor
+    raiz = getattr(config, "_kern_isolated_state_tmp", None)
+    if raiz is not None:
+        raiz.cleanup()
 
 # El interruptor KERN_CI_NO_CORE existio del 2026-08-25 al 2026-09-11 y salteaba
 # todo archivo de test cuyo grafo de imports llegara a nosilo_core -- el 70% de la
@@ -133,6 +181,22 @@ def _suite_con_la_bitacora_del_cockpit_aparte(tmp_path_factory):
     os.environ.pop(nombre, None)
     if previo is not None:
         os.environ[nombre] = previo
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _suite_con_almacenes_de_precios_y_leads_aparte(tmp_path_factory):
+    """Respaldo de sesion para que leads y pricing ledger no escriban en el repo."""
+    base = tmp_path_factory.mktemp("state")
+    agregados: list[str] = []
+    for nombre, sub in _STATE_ENV_SUBDIRS:
+        if not os.environ.get(nombre):
+            destino = base / sub
+            destino.mkdir(parents=True, exist_ok=True)
+            os.environ[nombre] = str(destino)
+            agregados.append(nombre)
+    yield
+    for nombre in agregados:
+        os.environ.pop(nombre, None)
 
 
 #: Lo que contesta el resolvedor doble para cualquier nombre que no sea ``localhost``:

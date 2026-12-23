@@ -1,17 +1,20 @@
 # Job-fulfillment layer (`jobs/`)
 
-Packages the engine to fulfill real supply-chain freelance work (e.g. Upwork
-"set up reorder points / safety stock" jobs). You bring a client's demand file
-and the parameters; this produces client-ready deliverables.
+Packages the engine into repeatable enterprise supply-chain playbooks (e.g.,
+setting reorder points and safety stock, fitting inventory to a working-capital
+budget, or running price-elasticity diagnostics). You bring a client's demand or
+sales file and parameters; this layer produces QA-gated, client-ready
+deliverables.
 
 ## The model (human-in-the-loop)
 
-> You win the job and deliver; the agents do the heavy analytical lifting; QA is
-> automated, with your final review before sending.
+> The operator owns the engagement and final delivery; the analytical modules
+> execute the deterministic calculations; QA is automated before export, with
+> human sign-off.
 
-Fully autonomous bidding / client communication is **against Upwork's ToS** and
-out of scope. This layer automates the *analysis and deliverable*, not the
-client relationship.
+Fully autonomous external client communication and unreviewed ERP writes are out
+of scope. This layer automates the *analysis, QA verification, and deliverable
+generation*, while keeping human governance over operational decisions.
 
 ## Pipeline
 
@@ -36,7 +39,7 @@ If QA fails, nothing is written and the issues are printed — you never ship ba
 
 ## What each job type maps to
 
-| Upwork job phrasing | Playbook | Deliverable |
+| Business request | Playbook | Deliverable |
 |---|---|---|
 | "set up reorder points / safety stock" | `inventory_optimization` | policy per SKU + report |
 | "EOQ / how much to order" | `inventory_optimization` | Q*, order-up-to |
@@ -54,8 +57,8 @@ Run pricing: `python examples/run_pricing_job.py --data sales.csv --client "Acme
 quantity, unit_cost, lead_time_days` by alias (e.g. `InvoiceDate`/`Order Date` →
 `date`, `SKU`/`StockCode`/`item_id` → `product_id`, `Qty`/`sales`/`demand` →
 `quantity`). Missing cost/lead-time fall back to defaults. Pass `overrides` or
-`--period` when auto-detection needs help. This is the same seam used for
-Kaggle-style datasets.
+`--period` when auto-detection needs help. This same schema-detection seam handles
+heterogeneous ERP exports and multi-schema tabular datasets.
 
 ## Extending: add a new playbook
 

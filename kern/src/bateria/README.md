@@ -162,8 +162,8 @@ derivación, no el 75,0 literal.
 
 1. **Se puntúa el entregable (capa `jobs/`), nunca `src/` directo.** La matemática
    suele existir en `src/` y el job no le pasa los datos — puntuar la librería da
-   ~90% y vuelve inútil la vara. Es el patrón central de
-   [KERN_AUTOPSIA_FALLAS.md](../../documentation/KERN_AUTOPSIA_FALLAS.md).
+   ~90% y vuelve inútil la vara. Es el patrón central documentado en el diagnóstico
+   interno de fallas (`KERN_AUTOPSIA_FALLAS.md`, omitido en este snapshot de evaluación).
 2. **`SIN_DATO` ≠ `NO_CUMPLE`.** Falta de dato del cliente no es bug. Confundirlas
    manda a escribir código que no mueve el puntaje.
 

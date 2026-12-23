@@ -22,9 +22,18 @@ except ImportError:
     pytest.importorskip("multipart")
 from fastapi.testclient import TestClient  # noqa: E402
 
-from webapp.app import app  # noqa: E402
+from webapp import app as appmod  # noqa: E402
 
-client = TestClient(app)
+client = TestClient(appmod.app)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_leads(tmp_path, monkeypatch):
+    leads_dir = tmp_path / "_leads"
+    leads_dir.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(appmod, "LEADS_DIR", leads_dir)
+    monkeypatch.setattr(appmod, "LEADS_FILE", leads_dir / "leads.jsonl")
+    monkeypatch.setattr(appmod, "LEAD_REPORTS_DIR", tmp_path / "lead_reports")
 
 
 def _mock_client() -> httpx.Client:

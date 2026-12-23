@@ -57,14 +57,26 @@ KERN_POR_DEFECTO = Path(os.environ.get("NARVI_KERN_PATH") or str(AQUI.parent / "
 CLIENTE = "demo-gobernanza"
 
 
+def _git_fallback(args: tuple[str, ...]) -> str:
+    if args and args[0] == "rev-parse":
+        return "eval-export"
+    if args and args[0] == "log":
+        return "2026-12-22"
+    return ""
+
+
 def git(repo: Path, *args: str) -> str:
     if not (repo / ".git").exists():
-        if args and args[0] == "rev-parse":
-            return "eval-export"
-        if args and args[0] == "log":
-            return "2026-12-22"
-        return ""
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+        return _git_fallback(args)
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo), *args],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return _git_fallback(args)
 
 
 def num(valor, dec: int = 2):

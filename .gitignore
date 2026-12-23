@@ -12,5 +12,7 @@ output/
 deliverables/
 kern/webapp/_jobs_output/
 kern/webapp/_demo_output/
+kern/webapp/_leads/
+kern/data/pricing_intel/ledger/
 narvi-plataforma/.vivo/
 narvi-plataforma/publicada.html

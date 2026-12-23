@@ -391,6 +391,16 @@ def _test_orchestrator() -> Orchestrator:
     return Orchestrator(registry=tools.build_default_registry(), provider=llm.RulesFallback(), clients_root=None)
 
 
+def _isolate_price_ledger(tmp_path: Path, monkeypatch) -> None:
+    import src.pricing_intel.ledger as ledger_module
+
+    class _IsolatedLedger(ledger_module.PriceLedger):
+        def __init__(self, base_path: str | Path = tmp_path / "ledger") -> None:
+            super().__init__(base_path)
+
+    monkeypatch.setattr(ledger_module, "PriceLedger", _IsolatedLedger)
+
+
 def test_handle_event_routes_a_synthetic_price_move_event_end_to_end(tmp_path, monkeypatch) -> None:
     """A price_move Event (this PR's own emission shape) -> routed via
     config/event_routing.yaml -> price_intel_refresh_from_event -> the REAL
@@ -398,6 +408,7 @@ def test_handle_event_routes_a_synthetic_price_move_event_end_to_end(tmp_path, m
     fixture (no network) so the refreshed report actually has something to
     accept and passes QA -- same "html_path, no real fetch" idiom
     tests/test_price_intelligence_job.py itself uses."""
+    _isolate_price_ledger(tmp_path, monkeypatch)
     monkeypatch.setattr(event_intent_module, "notify", lambda message, **kwargs: True)
 
     html_path = str(FIXTURES / "jsonld_clean.html")
@@ -425,6 +436,7 @@ def test_handle_event_routes_a_synthetic_price_move_event_end_to_end(tmp_path, m
 
 
 def test_handle_event_routes_a_synthetic_competitor_oos_event_end_to_end(tmp_path, monkeypatch) -> None:
+    _isolate_price_ledger(tmp_path, monkeypatch)
     monkeypatch.setattr(event_intent_module, "notify", lambda message, **kwargs: True)
     html_path = str(FIXTURES / "jsonld_clean.html")
     event = Event(

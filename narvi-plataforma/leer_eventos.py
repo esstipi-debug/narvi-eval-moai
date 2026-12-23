@@ -481,7 +481,15 @@ def _commit(repo: Path) -> str | None:
         target = target.parent
     if not (target / ".git").exists():
         return "eval-export"
-    proceso = subprocess.run(["git", "-C", str(target), "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    try:
+        proceso = subprocess.run(
+            ["git", "-C", str(target), "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return "eval-export"
     return proceso.stdout.strip() or "eval-export"
 
 

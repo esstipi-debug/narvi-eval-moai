@@ -10,7 +10,7 @@
 ## 3. Open-Source Python Packages
 Runtime and test execution in `requirements-eval.txt` rely on standard open-source Python packages from PyPI, including:
 - Core numerical & tabular stack: `numpy`, `pandas`, `scipy`, `matplotlib`, `openpyxl`, `PyYAML`, `pydantic`, `cryptography`, `reportlab`, `pypdf`
-- Time-series, matching & statistical extras: `statsforecast`, `statsmodels`, `pandera`, `pyarrow`, `rapidfuzz`, `python-stdnum`, `APScheduler`, `extruct`, `lxml`, `price-parser`, `chompjs`
-- Web / protocol / testing tools: `fastapi`, `uvicorn`, `httpx`, `python-multipart`, `mcp`, `websockets`, `sentry-sdk`, `pytest`, `pytest-asyncio`, `hypothesis`
+- Time-series, matching & statistical extras: `statsforecast`, `statsmodels`, `pyarrow`, `rapidfuzz`, `python-stdnum`, `APScheduler`, `extruct`, `lxml`, `price-parser`, `chompjs`
+- Web / protocol / testing tools: `fastapi`, `uvicorn`, `httpx`, `anyio`, `python-multipart`, `mcp`, `websockets`, `sentry-sdk`, `pytest`, `pytest-asyncio`, `hypothesis`
 
 All packages remain governed by their respective upstream open-source licenses.
